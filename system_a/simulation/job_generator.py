@@ -7,7 +7,7 @@ from common_model.models.job import Job
 
 
 class JobGenerator:
-    
+
 
     def __init__(
         self,
@@ -45,17 +45,17 @@ class JobGenerator:
 
         self.job_counter = 0
 
-    
-    # Job Generation
-    
+
+
+
 
     def generate_jobs(self):
 
         while True:
 
-            
-            # Create job
-            
+
+
+
 
             self.job_counter += 1
 
@@ -64,18 +64,18 @@ class JobGenerator:
                 arrival_time=self.env.now,
             )
 
-           
-            # Emit arrival event
-            
+
+
+
 
             self.workstation.emit_event(
                 event_type=EventType.JOB_ARRIVAL,
                 job_id=job.job_id,
             )
 
-            
-            # Send job to workstation
-            
+
+
+
 
             self.env.process(
                 self.workstation.process_job(
@@ -83,9 +83,9 @@ class JobGenerator:
                 )
             )
 
-            
-            # Sample next arrival
-            
+
+
+
 
             interarrival_time = random.uniform(
                 self.min_interarrival_time,

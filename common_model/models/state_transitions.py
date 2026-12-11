@@ -4,7 +4,7 @@ from common_model.models.machine_state import MachineState
 
 
 class StateTransitions:
-    
+
 
     ALLOWED_TRANSITIONS: Dict[
         MachineState,
@@ -43,7 +43,7 @@ class StateTransitions:
         current_state: MachineState,
         next_state: MachineState,
     ) -> bool:
-        
+
         return next_state in cls.ALLOWED_TRANSITIONS.get(
             current_state,
             frozenset(),
@@ -54,7 +54,7 @@ class StateTransitions:
         cls,
         current_state: MachineState,
     ) -> FrozenSet[MachineState]:
-        
+
         return cls.ALLOWED_TRANSITIONS.get(
             current_state,
             frozenset(),
@@ -66,7 +66,7 @@ class StateTransitions:
         current_state: MachineState,
         next_state: MachineState,
     ) -> None:
-       
+
         if not cls.is_valid(current_state, next_state):
             raise ValueError(
                 f"Invalid machine-state transition: "

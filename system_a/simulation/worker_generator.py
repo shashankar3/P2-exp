@@ -11,16 +11,16 @@ class WorkerGenerationParameters:
 
     number_of_workers: int = 5
 
-    
-    # Setup behaviour
-    
+
+
+
 
     setup_time_range: tuple[float, float] = (1.2, 3.5)
     setup_std_range: tuple[float, float] = (0.15, 0.45)
 
-    
-    # Worker contribution to processing
-    
+
+
+
 
     processing_contribution_range: tuple[float, float] = (
         0.25,
@@ -32,8 +32,8 @@ class WorkerGenerationParameters:
         0.15,
     )
 
-    # Repair response
-    
+
+
 
     repair_response_range: tuple[float, float] = (
         1.0,
@@ -46,8 +46,8 @@ class WorkerGenerationParameters:
     )
 
 
-    # Repair contribution
-   
+
+
 
     repair_adjustment_range: tuple[float, float] = (
         -0.5,
@@ -59,16 +59,16 @@ class WorkerGenerationParameters:
         0.30,
     )
 
-   
-    # Worker tenure
-    
+
+
+
 
     min_jobs_per_worker: int = 15
     max_jobs_per_worker: int = 30
 
 
 class WorkerGenerator:
-    
+
 
     def __init__(
         self,
@@ -90,12 +90,12 @@ class WorkerGenerator:
 
         self._generate_workforce()
 
-   
-    # Workforce generation
-    
+
+
+
 
     def _generate_workforce(self):
-       
+
 
         for index in range(
             1,
@@ -115,12 +115,12 @@ class WorkerGenerator:
                 self._generate_worker_profile()
             )
 
-   
-    # Individual worker profile
-    
+
+
+
 
     def _generate_worker_profile(self) -> dict:
-        
+
 
         p = self.parameters
         rng = self.random
@@ -180,17 +180,17 @@ class WorkerGenerator:
                 repair_adjustment_std,
         }
 
-    
-    # Public interface
-    
+
+
+
 
     def get_workers(self) -> List[Worker]:
-        
+
 
         return list(self.workers)
 
     def get_worker_profiles(self) -> Dict[str, dict]:
-       
+
 
         return {
             worker_id: profile.copy()
@@ -202,7 +202,7 @@ class WorkerGenerator:
         self,
         worker_id: str,
     ) -> dict:
-        
+
 
         if worker_id not in self.worker_profiles:
             raise KeyError(
@@ -214,7 +214,7 @@ class WorkerGenerator:
         ].copy()
 
     def sample_worker_job_limit(self) -> int:
-        
+
 
         return self.random.randint(
             self.parameters.min_jobs_per_worker,

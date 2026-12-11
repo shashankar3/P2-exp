@@ -4,25 +4,25 @@ from common_model.models.state_transitions import StateTransitions
 
 
 class MarkovChain:
-    
+
 
     def __init__(self):
 
-       
-        # Transition counts
-        
+
+
+
 
         self.transition_counts = {}
 
-       
-        # Transition probabilities
-       
+
+
+
 
         self.transition_probabilities = {}
 
-   
-    # Learn Transition
-    
+
+
+
 
     def observe_transition(
         self,
@@ -30,9 +30,9 @@ class MarkovChain:
         next_state,
     ):
 
-       
-        # Validate structural transition
-        
+
+
+
 
         StateTransitions.validate(
             current_state,
@@ -54,16 +54,16 @@ class MarkovChain:
 
         self.__update_probabilities()
 
-   
-    # Get Transition Probability
-    
+
+
+
 
     def get_transition_probability(
         self,
         current_state,
         next_state,
     ):
-        
+
 
         return self.transition_probabilities.get(
             (
@@ -73,9 +73,9 @@ class MarkovChain:
             0.0,
         )
 
-   
-    # Update Transition Matrix
-    
+
+
+
 
     def __update_probabilities(
         self,
@@ -83,9 +83,9 @@ class MarkovChain:
 
         self.transition_probabilities.clear()
 
-        
-        # Total outgoing transitions from each state
-        
+
+
+
 
         totals = {}
 
@@ -102,9 +102,9 @@ class MarkovChain:
                 + count
             )
 
-        
-        # Compute probabilities
-        
+
+
+
 
         for (
             current_state,
@@ -128,9 +128,9 @@ class MarkovChain:
                 count / total
             )
 
-    
-    # Predict Next State
-    
+
+
+
 
     def predict_next_state(
         self,
@@ -169,9 +169,9 @@ class MarkovChain:
         if not candidates:
             return None
 
-        
-        # Safety normalisation
-      
+
+
+
 
         total_probability = sum(
             probability
@@ -195,9 +195,9 @@ class MarkovChain:
             ) in candidates
         ]
 
-        
-        # Prediction versus stochastic simulation
-       
+
+
+
 
         if not sample:
             return max(
@@ -220,13 +220,13 @@ class MarkovChain:
 
         return candidates[-1][0]
 
-    
-    # Public Accessor
-    
+
+
+
 
     def get_transition_matrix(
         self,
     ):
-        
+
 
         return self.transition_probabilities

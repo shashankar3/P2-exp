@@ -2,79 +2,79 @@ import math
 
 
 class OnlinePredictionEvaluator:
-    
+
 
     def __init__(
         self,
     ):
 
-        
-        # Current one-step machine-state prediction
-        
+
+
+
 
         self.active_prediction = None
 
-        
-        # Current inter-arrival prediction
-        
+
+
+
 
         self.active_interarrival_prediction = None
 
-        
-        # Current setup prediction
-      
+
+
+
 
         self.active_setup_prediction = None
 
-        
-        # Completed machine-state comparisons
-      
+
+
+
 
         self.results = []
 
-        
-        # Completed inter-arrival comparisons
-       
+
+
+
 
         self.interarrival_results = []
 
-       
-        # Completed setup comparisons
-        
+
+
+
 
         self.setup_results = []
 
-       
-        # Prediction counter
-        
+
+
+
 
         self.prediction_counter = 0
 
-       
-        # Inter-arrival prediction counter
-       
+
+
+
 
         self.interarrival_prediction_counter = 0
 
-       
-        # Setup prediction counter
-        
+
+
+
 
         self.setup_prediction_counter = 0
 
-    
-    # Store Active Prediction
-    
+
+
+
 
     def set_prediction(
         self,
         prediction,
     ):
-        
 
-        
-        # No Prediction
-        
+
+
+
+
 
         if prediction is None:
 
@@ -82,15 +82,15 @@ class OnlinePredictionEvaluator:
 
             return
 
-        
-        # Increment Prediction Counter
-       
+
+
+
 
         self.prediction_counter += 1
 
-        
-        # Basic Prediction Information
-        
+
+
+
 
         active_prediction = {
             "prediction_number":
@@ -112,9 +112,9 @@ class OnlinePredictionEvaluator:
                     prediction["transition_time"]
                 ),
 
-            
-            # Optional setup prediction
-           
+
+
+
 
             "setup_time":
                 (
@@ -128,17 +128,17 @@ class OnlinePredictionEvaluator:
                 ),
         }
 
-        
-        # Store Active Prediction
-       
+
+
+
 
         self.active_prediction = (
             active_prediction
         )
 
-    
-    # Store Inter-Arrival Prediction
-    
+
+
+
 
     def set_interarrival_prediction(
         self,
@@ -172,15 +172,15 @@ class OnlinePredictionEvaluator:
                 ),
         }
 
-    
-    # Store Setup Prediction
-    
+
+
+
 
     def set_setup_prediction(
         self,
         prediction,
     ):
-        
+
 
         if prediction is None:
 
@@ -202,15 +202,15 @@ class OnlinePredictionEvaluator:
                 ),
         }
 
-   
-    # Validate Inter-Arrival Prediction
-   
+
+
+
 
     def validate_interarrival(
         self,
         actual_arrival_time,
     ):
-       
+
 
         if (
             self.active_interarrival_prediction
@@ -277,17 +277,17 @@ class OnlinePredictionEvaluator:
             result
         )
 
-       
-        # Prediction Has Been Consumed
-        
+
+
+
 
         self.active_interarrival_prediction = None
 
         return result
 
-    
-    # Validate Setup Prediction
-    
+
+
+
 
     def validate_setup(
         self,
@@ -295,7 +295,7 @@ class OnlinePredictionEvaluator:
         setup_completed_time,
         job_id=None,
     ):
-       
+
 
         if (
             self.active_setup_prediction
@@ -369,31 +369,31 @@ class OnlinePredictionEvaluator:
             result
         )
 
-       
-        # Prediction Has Been Consumed
-       
+
+
+
 
         self.active_setup_prediction = None
 
         return result
 
-   
-    # Check Active Prediction
-    
+
+
+
 
     def has_active_prediction(
         self,
     ):
-       
+
 
         return (
             self.active_prediction
             is not None
         )
 
-   
-    # Validate Actual Transition
-    
+
+
+
 
     def validate_transition(
         self,
@@ -402,9 +402,9 @@ class OnlinePredictionEvaluator:
         event_type=None,
         job_id=None,
     ):
-        
-        # No Active Prediction
-       
+
+
+
 
         if self.active_prediction is None:
 
@@ -418,9 +418,9 @@ class OnlinePredictionEvaluator:
             actual_time
         )
 
-     
-        # State Correctness
-       
+
+
+
 
         state_correct = (
             prediction[
@@ -429,9 +429,9 @@ class OnlinePredictionEvaluator:
             == actual_state
         )
 
-        
-        # Timing Error
-      
+
+
+
 
         predicted_time = (
             prediction[
@@ -452,17 +452,17 @@ class OnlinePredictionEvaluator:
             timing_error ** 2
         )
 
-      
-        # Drift Eligibility
-       
+
+
+
 
         drift_eligible = (
             state_correct
         )
 
-        
-        # Transition Identification
-        
+
+
+
 
         transition = (
             prediction[
@@ -473,19 +473,19 @@ class OnlinePredictionEvaluator:
             ],
         )
 
-        
-        # Store Result
-       
+
+
+
 
         result = {
-           
+
 
             "prediction_number":
                 prediction[
                     "prediction_number"
                 ],
 
-            
+
 
             "current_state":
                 prediction[
@@ -503,12 +503,12 @@ class OnlinePredictionEvaluator:
             "transition":
                 transition,
 
-           
+
 
             "state_correct":
                 state_correct,
 
-           
+
             "holding_time":
                 prediction[
                     "holding_time"
@@ -520,14 +520,14 @@ class OnlinePredictionEvaluator:
             "actual_time":
                 actual_time,
 
-            
+
 
             "setup_time":
                 prediction[
                     "setup_time"
                 ],
 
-            
+
 
             "timing_error":
                 timing_error,
@@ -538,12 +538,12 @@ class OnlinePredictionEvaluator:
             "squared_timing_error":
                 squared_timing_error,
 
-           
+
 
             "drift_eligible":
                 drift_eligible,
 
-          
+
 
             "event_type":
                 event_type,
@@ -552,25 +552,25 @@ class OnlinePredictionEvaluator:
                 job_id,
         }
 
-       
-        # Store Result
-        
+
+
+
 
         self.results.append(
             result
         )
 
-        
-        # Prediction Has Been Consumed
-       
+
+
+
 
         self.active_prediction = None
 
         return result
 
-    
-    # Aggregate Metrics
-    
+
+
+
 
     def get_metrics(
         self,
@@ -636,9 +636,9 @@ class OnlinePredictionEvaluator:
                     {},
             }
 
-      
-        # State Accuracy
-        
+
+
+
 
         correct_states = sum(
             1
@@ -658,9 +658,9 @@ class OnlinePredictionEvaluator:
             / total
         )
 
-       
-        # Timing Metrics
-        
+
+
+
 
         mae = (
             sum(
@@ -696,9 +696,9 @@ class OnlinePredictionEvaluator:
             / total
         )
 
-       
-        # Drift-Eligible Predictions
-        
+
+
+
 
         drift_eligible_predictions = sum(
             1
@@ -783,7 +783,7 @@ class OnlinePredictionEvaluator:
                 / 2
             )
 
-        
+
         transition_metrics = {}
 
         for result in self.results:
@@ -846,7 +846,7 @@ class OnlinePredictionEvaluator:
             del entry["timing_absolute_errors"]
             del entry["timing_errors"]
 
-    
+
 
         return {
             "evaluated_predictions":
@@ -901,27 +901,27 @@ class OnlinePredictionEvaluator:
                 transition_metrics,
         }
 
-   
-    # Behaviour Prediction Metrics
-   
+
+
+
 
     def get_behaviour_metrics(
         self,
     ):
-        """
-        Calculate aggregate metrics for the additional
-        behavioural prediction processes:
 
-            - job inter-arrival time
-            - setup time
 
-        These metrics remain separate from machine-state
-        transition metrics.
-        """
 
-        
-        # Inter-arrival metrics
-       
+
+
+
+
+
+
+
+
+
+
+
 
         interarrival_total = len(
             self.interarrival_results
@@ -972,9 +972,9 @@ class OnlinePredictionEvaluator:
             interarrival_rmse = 0.0
             mean_interarrival_error = 0.0
 
-      
-        # Setup metrics
-        
+
+
+
 
         setup_total = len(
             self.setup_results
@@ -1051,16 +1051,16 @@ class OnlinePredictionEvaluator:
                 mean_setup_error,
         }
 
-   
-    # Access Results
-  
+
+
+
 
     def get_results(
         self,
     ):
-        """
-        Return all rolling prediction comparisons.
-        """
+
+
+
 
         return self.results
 
@@ -1068,13 +1068,13 @@ class OnlinePredictionEvaluator:
     def get_latest_result(
         self,
     ):
-        """
-        Return the most recent completed prediction
-        comparison.
 
-        Returns None if no prediction has yet been
-        evaluated.
-        """
+
+
+
+
+
+
 
         if len(
             self.results
@@ -1084,9 +1084,9 @@ class OnlinePredictionEvaluator:
 
         return self.results[-1]
 
-    
-    # Drift-Eligible Results
-   
+
+
+
 
     def get_drift_eligible_results(
         self,
@@ -1140,8 +1140,8 @@ class OnlinePredictionEvaluator:
 
         self.setup_prediction_counter = 0
 
-    # Print Summary
-    
+
+
 
     def print_summary(
         self,
@@ -1218,9 +1218,9 @@ class OnlinePredictionEvaluator:
             f"{metrics['drift_eligible_predictions']}"
         )
 
-       
-        # Additional Behaviour Metrics
-        
+
+
+
 
         behaviour_metrics = (
             self.get_behaviour_metrics()
@@ -1267,8 +1267,8 @@ class OnlinePredictionEvaluator:
         )
 
 
-        # Per-Transition Research Metrics
-        
+
+
 
         print("\n")
         print("=" * 60)
@@ -1315,7 +1315,7 @@ class OnlinePredictionEvaluator:
             )
             print()
 
-        
+
 
         print("\n")
         print("=" * 60)
@@ -1378,9 +1378,9 @@ class OnlinePredictionEvaluator:
                 f"{result['drift_eligible']}"
             )
 
-      
-        # Inter-arrival Prediction Details
-      
+
+
+
 
         if self.interarrival_results:
 
@@ -1427,9 +1427,9 @@ class OnlinePredictionEvaluator:
                     f"{result['absolute_arrival_time_error']:.2f} s"
                 )
 
-        
-        # Setup Prediction Details
-        
+
+
+
 
         if self.setup_results:
 

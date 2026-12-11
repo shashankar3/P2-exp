@@ -1,0 +1,399 @@
+==============================================================================
+P2_Sampling_vs_Survival_Duration_Prediction
+==============================================================================
+Run started: 2026-12-06T18:41:24
+Run mode: main; replications: 20
+Training raw-event budgets: (20, 50, 100)
+Evaluation raw-event budget: 100
+Counting rule: every event delivered to System B, not completed durations or per-state quotas
+Scenario: standard stationary baseline; processing drift = 0
+Forecast origin: start of each evaluation episode; only completed episodes are scored
+CUSUM, adaptation, and sliding-window learning: disabled
+------------------------------------------------------------------------------
+TRAINING RAW-EVENT BUDGET: 20
+------------------------------------------------------------------------------
+Condition 1/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 1/20 | training raw-event budget=20 | seeds={'worker_seed': 20262206, 'system_a_seed': 20263206, 'prediction_seed': 20266206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 1, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 9, 'unavailable': 2}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 2/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 2/20 | training raw-event budget=20 | seeds={'worker_seed': 20362206, 'system_a_seed': 20363206, 'prediction_seed': 20366206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 10, 'unavailable': 1}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 5}
+Condition 3/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 3/20 | training raw-event budget=20 | seeds={'worker_seed': 20462206, 'system_a_seed': 20463206, 'prediction_seed': 20466206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'unavailable': 4, 'fitted': 7}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 48; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 9}
+Condition 4/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 4/20 | training raw-event budget=20 | seeds={'worker_seed': 20562206, 'system_a_seed': 20563206, 'prediction_seed': 20566206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'unavailable': 4, 'fitted': 7}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 11, 'FAULTED': 8, 'REPAIR': 8}
+Condition 5/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 5/20 | training raw-event budget=20 | seeds={'worker_seed': 20662206, 'system_a_seed': 20663206, 'prediction_seed': 20666206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 45; completed episodes by state: {'IDLE': 13, 'SETUP': 13, 'PROCESSING': 13, 'FAULTED': 2, 'REPAIR': 2}
+Condition 6/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 6/20 | training raw-event budget=20 | seeds={'worker_seed': 20762206, 'system_a_seed': 20763206, 'prediction_seed': 20766206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 10, 'unavailable': 1}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 7/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 7/20 | training raw-event budget=20 | seeds={'worker_seed': 20862206, 'system_a_seed': 20863206, 'prediction_seed': 20866206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 2, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 9, 'unavailable': 2}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 5}
+Condition 8/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 8/20 | training raw-event budget=20 | seeds={'worker_seed': 20962206, 'system_a_seed': 20963206, 'prediction_seed': 20966206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 44; completed episodes by state: {'IDLE': 13, 'SETUP': 13, 'PROCESSING': 13, 'FAULTED': 2, 'REPAIR': 2}
+Condition 9/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 9/20 | training raw-event budget=20 | seeds={'worker_seed': 21062206, 'system_a_seed': 21063206, 'prediction_seed': 21066206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 46; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 13, 'FAULTED': 4, 'REPAIR': 4}
+Condition 10/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 10/20 | training raw-event budget=20 | seeds={'worker_seed': 21162206, 'system_a_seed': 21163206, 'prediction_seed': 21166206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 11/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 11/20 | training raw-event budget=20 | seeds={'worker_seed': 21262206, 'system_a_seed': 21263206, 'prediction_seed': 21266206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 3, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 0, 'REPAIR': 0}
+    Distribution-fit diagnostics: {'fitted': 7}; diagnostic records: 7
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+Condition 12/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 12/20 | training raw-event budget=20 | seeds={'worker_seed': 21362206, 'system_a_seed': 21363206, 'prediction_seed': 21366206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 1, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 9, 'unavailable': 2}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 13/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 13/20 | training raw-event budget=20 | seeds={'worker_seed': 21462206, 'system_a_seed': 21463206, 'prediction_seed': 21466206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 1, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 10, 'unavailable': 1}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 5, 'REPAIR': 6}
+Condition 14/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 14/20 | training raw-event budget=20 | seeds={'worker_seed': 21562206, 'system_a_seed': 21563206, 'prediction_seed': 21566206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 1, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 9, 'unavailable': 2}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 51; completed episodes by state: {'IDLE': 9, 'SETUP': 10, 'PROCESSING': 9, 'FAULTED': 11, 'REPAIR': 11}
+Condition 15/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 15/20 | training raw-event budget=20 | seeds={'worker_seed': 21662206, 'system_a_seed': 21663206, 'prediction_seed': 21666206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 16/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 16/20 | training raw-event budget=20 | seeds={'worker_seed': 21762206, 'system_a_seed': 21763206, 'prediction_seed': 21766206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 1, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 10, 'unavailable': 1}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 17/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 17/20 | training raw-event budget=20 | seeds={'worker_seed': 21862206, 'system_a_seed': 21863206, 'prediction_seed': 21866206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 45; completed episodes by state: {'IDLE': 12, 'SETUP': 13, 'PROCESSING': 13, 'FAULTED': 3, 'REPAIR': 3}
+Condition 18/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 18/20 | training raw-event budget=20 | seeds={'worker_seed': 21962206, 'system_a_seed': 21963206, 'prediction_seed': 21966206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 2, 'SETUP': 2, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 8}
+Condition 19/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 19/20 | training raw-event budget=20 | seeds={'worker_seed': 22062206, 'system_a_seed': 22063206, 'prediction_seed': 22066206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 3, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 0, 'REPAIR': 0}
+    Distribution-fit diagnostics: {'fitted': 7}; diagnostic records: 7
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 8}
+Condition 20/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 20/20 | training raw-event budget=20 | seeds={'worker_seed': 22162206, 'system_a_seed': 22163206, 'prediction_seed': 22166206}
+    Training raw events received: 20; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 2, 'SETUP': 3, 'PROCESSING': 2, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 12, 'FAULTED': 6, 'REPAIR': 6}
+------------------------------------------------------------------------------
+TRAINING RAW-EVENT BUDGET: 50
+------------------------------------------------------------------------------
+Condition 21/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 1/20 | training raw-event budget=50 | seeds={'worker_seed': 20262206, 'system_a_seed': 20263206, 'prediction_seed': 20266206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 5, 'SETUP': 5, 'PROCESSING': 4, 'FAULTED': 6, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 22/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 2/20 | training raw-event budget=50 | seeds={'worker_seed': 20362206, 'system_a_seed': 20363206, 'prediction_seed': 20366206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 7}
+Condition 23/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 3/20 | training raw-event budget=50 | seeds={'worker_seed': 20462206, 'system_a_seed': 20463206, 'prediction_seed': 20466206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 5, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 4, 'REPAIR': 4}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 11, 'FAULTED': 8, 'REPAIR': 8}
+Condition 24/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 4/20 | training raw-event budget=50 | seeds={'worker_seed': 20562206, 'system_a_seed': 20563206, 'prediction_seed': 20566206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 7}
+Condition 25/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 5/20 | training raw-event budget=50 | seeds={'worker_seed': 20662206, 'system_a_seed': 20663206, 'prediction_seed': 20666206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 6, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 45; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 4}
+Condition 26/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 6/20 | training raw-event budget=50 | seeds={'worker_seed': 20762206, 'system_a_seed': 20763206, 'prediction_seed': 20766206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 5, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 4, 'REPAIR': 4}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 5, 'REPAIR': 5}
+Condition 27/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 7/20 | training raw-event budget=50 | seeds={'worker_seed': 20862206, 'system_a_seed': 20863206, 'prediction_seed': 20866206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 5, 'SETUP': 5, 'PROCESSING': 4, 'FAULTED': 5, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 46; completed episodes by state: {'IDLE': 12, 'SETUP': 13, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 4}
+Condition 28/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 8/20 | training raw-event budget=50 | seeds={'worker_seed': 20962206, 'system_a_seed': 20963206, 'prediction_seed': 20966206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 7, 'SETUP': 7, 'PROCESSING': 6, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 46; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 4}
+Condition 29/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 9/20 | training raw-event budget=50 | seeds={'worker_seed': 21062206, 'system_a_seed': 21063206, 'prediction_seed': 21066206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 6, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 45; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 4}
+Condition 30/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 10/20 | training raw-event budget=50 | seeds={'worker_seed': 21162206, 'system_a_seed': 21163206, 'prediction_seed': 21166206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 31/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 11/20 | training raw-event budget=50 | seeds={'worker_seed': 21262206, 'system_a_seed': 21263206, 'prediction_seed': 21266206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 6, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 10, 'FAULTED': 9, 'REPAIR': 8}
+Condition 32/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 12/20 | training raw-event budget=50 | seeds={'worker_seed': 21362206, 'system_a_seed': 21363206, 'prediction_seed': 21366206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 7}
+Condition 33/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 13/20 | training raw-event budget=50 | seeds={'worker_seed': 21462206, 'system_a_seed': 21463206, 'prediction_seed': 21466206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 5, 'SETUP': 5, 'PROCESSING': 4, 'FAULTED': 5, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 48; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 34/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 14/20 | training raw-event budget=50 | seeds={'worker_seed': 21562206, 'system_a_seed': 21563206, 'prediction_seed': 21566206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 5, 'SETUP': 5, 'PROCESSING': 4, 'FAULTED': 5, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 51; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 10, 'FAULTED': 9, 'REPAIR': 9}
+Condition 35/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 15/20 | training raw-event budget=50 | seeds={'worker_seed': 21662206, 'system_a_seed': 21663206, 'prediction_seed': 21666206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 36/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 16/20 | training raw-event budget=50 | seeds={'worker_seed': 21762206, 'system_a_seed': 21763206, 'prediction_seed': 21766206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 5, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 4, 'REPAIR': 4}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 5, 'REPAIR': 5}
+Condition 37/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 17/20 | training raw-event budget=50 | seeds={'worker_seed': 21862206, 'system_a_seed': 21863206, 'prediction_seed': 21866206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 7, 'SETUP': 7, 'PROCESSING': 6, 'FAULTED': 1, 'REPAIR': 1}
+    Distribution-fit diagnostics: {'fitted': 7, 'unavailable': 4}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 46; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 4}
+Condition 38/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 18/20 | training raw-event budget=50 | seeds={'worker_seed': 21962206, 'system_a_seed': 21963206, 'prediction_seed': 21966206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 5, 'SETUP': 5, 'PROCESSING': 4, 'FAULTED': 5, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 5, 'REPAIR': 6}
+Condition 39/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 19/20 | training raw-event budget=50 | seeds={'worker_seed': 22062206, 'system_a_seed': 22063206, 'prediction_seed': 22066206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 6, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 11, 'FAULTED': 8, 'REPAIR': 8}
+Condition 40/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 20/20 | training raw-event budget=50 | seeds={'worker_seed': 22162206, 'system_a_seed': 22163206, 'prediction_seed': 22166206}
+    Training raw events received: 50; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 6, 'SETUP': 6, 'PROCESSING': 5, 'FAULTED': 3, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+------------------------------------------------------------------------------
+TRAINING RAW-EVENT BUDGET: 100
+------------------------------------------------------------------------------
+Condition 41/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 1/20 | training raw-event budget=100 | seeds={'worker_seed': 20262206, 'system_a_seed': 20263206, 'prediction_seed': 20266206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 42/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 2/20 | training raw-event budget=100 | seeds={'worker_seed': 20362206, 'system_a_seed': 20363206, 'prediction_seed': 20366206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 7}
+Condition 43/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 3/20 | training raw-event budget=100 | seeds={'worker_seed': 20462206, 'system_a_seed': 20463206, 'prediction_seed': 20466206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 50; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 10, 'FAULTED': 9, 'REPAIR': 8}
+Condition 44/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 4/20 | training raw-event budget=100 | seeds={'worker_seed': 20562206, 'system_a_seed': 20563206, 'prediction_seed': 20566206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 48; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 45/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 5/20 | training raw-event budget=100 | seeds={'worker_seed': 20662206, 'system_a_seed': 20663206, 'prediction_seed': 20666206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 13, 'SETUP': 13, 'PROCESSING': 13, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 46/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 6/20 | training raw-event budget=100 | seeds={'worker_seed': 20762206, 'system_a_seed': 20763206, 'prediction_seed': 20766206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 46; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 47/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 7/20 | training raw-event budget=100 | seeds={'worker_seed': 20862206, 'system_a_seed': 20863206, 'prediction_seed': 20866206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 48/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 8/20 | training raw-event budget=100 | seeds={'worker_seed': 20962206, 'system_a_seed': 20963206, 'prediction_seed': 20966206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 2; completed duration observations by state: {'IDLE': 13, 'SETUP': 14, 'PROCESSING': 13, 'FAULTED': 2, 'REPAIR': 2}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 5, 'REPAIR': 5}
+Condition 49/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 9/20 | training raw-event budget=100 | seeds={'worker_seed': 21062206, 'system_a_seed': 21063206, 'prediction_seed': 21066206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 12, 'FAULTED': 5, 'REPAIR': 5}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 48; completed episodes by state: {'IDLE': 11, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 50/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W4
+  Replication 10/20 | training raw-event budget=100 | seeds={'worker_seed': 21162206, 'system_a_seed': 21163206, 'prediction_seed': 21166206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 7}
+Condition 51/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 11/20 | training raw-event budget=100 | seeds={'worker_seed': 21262206, 'system_a_seed': 21263206, 'prediction_seed': 21266206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+Condition 52/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 12/20 | training raw-event budget=100 | seeds={'worker_seed': 21362206, 'system_a_seed': 21363206, 'prediction_seed': 21366206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 46; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 12, 'FAULTED': 5, 'REPAIR': 5}
+Condition 53/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 13/20 | training raw-event budget=100 | seeds={'worker_seed': 21462206, 'system_a_seed': 21463206, 'prediction_seed': 21466206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 5, 'REPAIR': 5}
+Condition 54/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W1
+  Replication 14/20 | training raw-event budget=100 | seeds={'worker_seed': 21562206, 'system_a_seed': 21563206, 'prediction_seed': 21566206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 1; completed duration observations by state: {'IDLE': 10, 'SETUP': 10, 'PROCESSING': 9, 'FAULTED': 10, 'REPAIR': 10}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 49; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+Condition 55/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 15/20 | training raw-event budget=100 | seeds={'worker_seed': 21662206, 'system_a_seed': 21663206, 'prediction_seed': 21666206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 56/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 16/20 | training raw-event budget=100 | seeds={'worker_seed': 21762206, 'system_a_seed': 21763206, 'prediction_seed': 21766206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 7, 'REPAIR': 7}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 46; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+Condition 57/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W2
+  Replication 17/20 | training raw-event budget=100 | seeds={'worker_seed': 21862206, 'system_a_seed': 21863206, 'prediction_seed': 21866206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 13, 'SETUP': 13, 'PROCESSING': 12, 'FAULTED': 4, 'REPAIR': 3}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 0; episode-start forecasts: 46; completed episodes by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 5, 'REPAIR': 4}
+Condition 58/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W3
+  Replication 18/20 | training raw-event budget=100 | seeds={'worker_seed': 21962206, 'system_a_seed': 21963206, 'prediction_seed': 21966206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 8, 'REPAIR': 8}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 45; completed episodes by state: {'IDLE': 13, 'SETUP': 13, 'PROCESSING': 12, 'FAULTED': 3, 'REPAIR': 3}
+Condition 59/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 19/20 | training raw-event budget=100 | seeds={'worker_seed': 22062206, 'system_a_seed': 22063206, 'prediction_seed': 22066206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 2; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 7}
+Condition 60/60
+[    0.00] WORKER_CHANGED           Simulation=default    Machine=WS_01  Job=-1 Worker=W5
+  Replication 20/20 | training raw-event budget=100 | seeds={'worker_seed': 22162206, 'system_a_seed': 22163206, 'prediction_seed': 22166206}
+    Training raw events received: 100; additional System A emissions deferred after cutoff: 0; completed duration observations by state: {'IDLE': 12, 'SETUP': 12, 'PROCESSING': 11, 'FAULTED': 6, 'REPAIR': 6}
+    Distribution-fit diagnostics: {'fitted': 11}; diagnostic records: 11
+    Evaluation raw events received: 100; additional System A emissions deferred after cutoff: 1; episode-start forecasts: 47; completed episodes by state: {'IDLE': 11, 'SETUP': 11, 'PROCESSING': 10, 'FAULTED': 7, 'REPAIR': 7}
+==============================================================================
+P2 RUN SUMMARY
+Conditions completed: 60/60
+Raw sampling records: 2751
+Raw survival forecasts: 2751
+Distribution-fit diagnostic rows: 652
+Distribution-fit diagnostics saved: /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/results/p2_distribution_fit_diagnostics.csv
+Replication metric rows: 300
+Aggregated metric rows: 390
+Plots generated: 6
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/sampling_mae_rmse.png
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/sampling_error_distribution.png
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/survival_crps.png
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/survival_nll.png
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/survival_interval_coverage_width.png
+  /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/plots/survival_curve.png
+Run completed: 2026-12-06T18:45:40
+
+Full run output saved to: /Users/shashank/Documents/Manufacturing_Digital_Twin_Thesis_expP2_Final/experiments/P2/results/output.txt

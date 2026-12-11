@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Worker:
-    
+
 
     worker_id: str
     name: str

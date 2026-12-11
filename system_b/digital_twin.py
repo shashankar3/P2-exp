@@ -44,23 +44,23 @@ from system_b.adaptation.adaptation_manager import (
 
 class DigitalTwin:
 
-    
+
 
     def __init__(
         self,
     ):
 
-    
-        # Operational State
-        
+
+
+
 
         self.operational_state = (
             OperationalState()
         )
 
-        
-        # Synchronization
-        
+
+
+
 
         self.state_synchronizer = (
             StateSynchronizer(
@@ -68,46 +68,46 @@ class DigitalTwin:
             )
         )
 
-       
-        # Behaviour Learning
-       
+
+
+
 
         self.behaviour_estimator = (
             BehaviourEstimator()
         )
 
-        
-        # Open-Loop Prediction Validation
-        
+
+
+
 
         self.prediction_validator = (
             PredictionValidator()
         )
 
-        
-        # Rolling One-Step Prediction Validation
-        
+
+
+
 
         self.online_prediction_evaluator = (
             OnlinePredictionEvaluator()
         )
 
-        
-        # Drift Detection
-        
+
+
+
 
         self.drift_detector = (
             DriftDetector()
         )
 
-        
-        # Point 3: Categorical Transition Drift Detection
+
+
 
         self.transition_drift_detector = (
             TransitionDriftDetector()
         )
 
-        # Point 4: Parallel Transition Adaptation
+
 
 
         self.transition_adaptation = (
@@ -118,8 +118,8 @@ class DigitalTwin:
             )
         )
 
-        # Adaptation Manager
-        
+
+
 
         self.adaptation_manager = (
             AdaptationManager(
@@ -138,8 +138,8 @@ class DigitalTwin:
             )
         )
 
-        
-        # Event Receiver
+
+
 
         self.event_receiver = (
             EventReceiver(
@@ -152,8 +152,8 @@ class DigitalTwin:
             )
         )
 
-        # Prediction Engine
-        
+
+
 
         self.prediction_engine = (
             PredictionEngine(
@@ -162,28 +162,28 @@ class DigitalTwin:
             )
         )
 
-     
-        # Rolling Prediction Callback
-       
+
+
+
 
         self.event_receiver.set_prediction_callback(
             self.predict_next_transition
         )
 
-    
-        # Current Operating Mode
-       
+
+
+
 
         self.mode = "TRAINING"
 
-        # Adaptation Initially Disabled
-       
+
+
 
         self.event_receiver.disable_adaptation()
 
-   
-    # Behavioural Adaptation Callback
-    
+
+
+
 
     def _adapt_behaviour_model(
         self,
@@ -191,8 +191,8 @@ class DigitalTwin:
         evidence,
     ):
 
-        # Validate Transition
-        
+
+
 
         if (
             transition is None
@@ -209,8 +209,8 @@ class DigitalTwin:
             transition[1]
         )
 
-        # Delegate Adaptation
-        
+
+
 
         return (
             self.behaviour_estimator
@@ -221,9 +221,9 @@ class DigitalTwin:
             )
         )
 
-    
-    # Event Interface
-   
+
+
+
 
     def receive(
         self,
@@ -234,8 +234,8 @@ class DigitalTwin:
             event
         )
 
-    # General / Open-Loop Prediction
-    
+
+
 
     def predict(
         self,
@@ -266,8 +266,8 @@ class DigitalTwin:
 
         return trajectory
 
-    # Rolling One-Step Prediction
-    
+
+
 
     def predict_next_transition(
         self,
@@ -304,9 +304,9 @@ class DigitalTwin:
 
         return prediction
 
-   
-    # Rolling Prediction Control
-    
+
+
+
 
     def start_rolling_prediction(
         self,
@@ -318,7 +318,7 @@ class DigitalTwin:
             self.predict_next_transition()
         )
 
-    # =====================================================
+
 
     def stop_rolling_prediction(
         self,
@@ -326,9 +326,9 @@ class DigitalTwin:
 
         self.event_receiver.disable_rolling_prediction()
 
-  
-    # Training Mode
-    
+
+
+
 
     def start_training(
         self,
@@ -336,35 +336,35 @@ class DigitalTwin:
 
         self.stop_rolling_prediction()
 
-        
-        # Cumulative Behavioural Learning
-       
+
+
+
 
         self.behaviour_estimator.disable_sliding_window()
 
-       
-        # Enable Learning
-       
+
+
+
 
         self.event_receiver.enable_learning()
 
-        
-        # Disable Validation
-        
+
+
+
 
         self.event_receiver.disable_validation()
 
-      
-        # Disable Adaptation
-        
+
+
+
 
         self.event_receiver.disable_adaptation()
 
         self.mode = "TRAINING"
 
-   
-    # Frozen Validation
-    
+
+
+
 
     def start_frozen_validation(
         self,
@@ -372,41 +372,41 @@ class DigitalTwin:
 
         self.stop_rolling_prediction()
 
-       
-        # No Sliding-Window Learning
-        
+
+
+
 
         self.behaviour_estimator.disable_sliding_window()
 
-        
-        # Freeze Learning
-       
+
+
+
 
         self.event_receiver.disable_learning()
 
-        
-        # Enable Validation
-        
+
+
+
 
         self.event_receiver.enable_validation()
 
-        
-        # Disable Adaptation
-       
+
+
+
 
         self.event_receiver.disable_adaptation()
 
-       
-        # Reset Evaluation State
-        
+
+
+
 
         self.online_prediction_evaluator.reset()
 
         self.mode = "FROZEN_VALIDATION"
 
-   
-    # Adaptive Validation
-   
+
+
+
 
     def start_adaptive_validation(
         self,
@@ -414,47 +414,47 @@ class DigitalTwin:
 
         self.stop_rolling_prediction()
 
-        
-        # Cumulative Behavioural Learning
-        
+
+
+
 
         self.behaviour_estimator.disable_sliding_window()
 
-        
-        # Enable Learning
-        
+
+
+
 
         self.event_receiver.enable_learning()
 
-       
-        # Enable Validation
-        
+
+
+
 
         self.event_receiver.enable_validation()
 
-        
-        # Enable Adaptation
-        
+
+
+
 
         self.event_receiver.enable_adaptation()
 
-        
-        # Reset Evaluation State
-       
+
+
+
 
         self.online_prediction_evaluator.reset()
 
-        
-        # Reset CUSUM / Adaptation Statistics
-        
+
+
+
 
         self.adaptation_manager.reset()
 
         self.mode = "ADAPTIVE_VALIDATION"
 
-    
-    # Sliding-Window Adaptive Validation
-    
+
+
+
 
     def start_sliding_window_adaptive_validation(
         self,
@@ -463,41 +463,41 @@ class DigitalTwin:
 
         self.stop_rolling_prediction()
 
-        
-        # Enable Sliding Window
-        
+
+
+
 
         self.behaviour_estimator.enable_sliding_window(
             window_size=window_size
         )
 
-        
-        # Enable Learning
-       
+
+
+
 
         self.event_receiver.enable_learning()
 
-        
-        # Enable Validation
-       
+
+
+
 
         self.event_receiver.enable_validation()
 
-      
-        # Enable Adaptation
-        
+
+
+
 
         self.event_receiver.enable_adaptation()
 
-        
-        # Reset Evaluation State
-        
+
+
+
 
         self.online_prediction_evaluator.reset()
 
-        
-        # Reset Adaptation State
-        
+
+
+
 
         self.adaptation_manager.reset()
 
@@ -505,9 +505,9 @@ class DigitalTwin:
             "SLIDING_WINDOW_ADAPTIVE_VALIDATION"
         )
 
-    
-    # Learning Control
-    
+
+
+
 
     def freeze_learning(
         self,
@@ -515,7 +515,7 @@ class DigitalTwin:
 
         self.event_receiver.disable_learning()
 
-    # =====================================================
+
 
     def resume_learning(
         self,
@@ -523,9 +523,9 @@ class DigitalTwin:
 
         self.event_receiver.enable_learning()
 
-    
-    # Accessors
-    
+
+
+
 
     def get_operational_state(
         self,
@@ -533,7 +533,7 @@ class DigitalTwin:
 
         return self.operational_state
 
-    # =====================================================
+
 
     def get_behaviour_model(
         self,
@@ -544,7 +544,7 @@ class DigitalTwin:
             .get_behaviour_model()
         )
 
-    # =====================================================
+
 
     def get_prediction_validator(
         self,
@@ -552,7 +552,7 @@ class DigitalTwin:
 
         return self.prediction_validator
 
-    # =====================================================
+
 
     def get_online_prediction_evaluator(
         self,
@@ -562,7 +562,7 @@ class DigitalTwin:
             self.online_prediction_evaluator
         )
 
-    # =====================================================
+
 
     def get_adaptation_manager(
         self,
@@ -570,7 +570,7 @@ class DigitalTwin:
 
         return self.adaptation_manager
 
-    # =====================================================
+
 
     def get_drift_detector(
         self,
@@ -578,9 +578,9 @@ class DigitalTwin:
 
         return self.drift_detector
 
-    
-    # Adaptation Diagnostics
-    
+
+
+
 
     def get_adaptation_summary(
         self,
@@ -591,7 +591,7 @@ class DigitalTwin:
             .get_transition_summary()
         )
 
-    # =====================================================
+
 
     def get_transition_drift_summary(
         self,
@@ -617,7 +617,7 @@ class DigitalTwin:
 
         return self.online_prediction_evaluator.get_metrics()
 
-    # =====================================================
+
 
     def get_validation_results(
         self,
@@ -625,7 +625,7 @@ class DigitalTwin:
 
         return self.prediction_validator.evaluate()
 
-    # =====================================================
+
 
     def get_transition_monitoring_history(
         self,
@@ -636,7 +636,7 @@ class DigitalTwin:
             .get_transition_monitoring_history()
         )
 
-    # =====================================================
+
 
     def get_transition_adaptation_history(
         self,
@@ -653,7 +653,7 @@ class DigitalTwin:
 
         return self.mode
 
-    # =====================================================
+
 
     def get_sliding_window_size(
         self,
@@ -664,7 +664,7 @@ class DigitalTwin:
             .get_window_size()
         )
 
-    # =====================================================
+
 
     def is_sliding_window_enabled(
         self,
@@ -675,7 +675,7 @@ class DigitalTwin:
             .is_sliding_window_enabled()
         )
 
-    # =====================================================
+
 
     def is_adaptation_enabled(
         self,

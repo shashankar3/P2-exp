@@ -2,12 +2,12 @@ from scipy import stats
 
 
 class DistributionFitter:
-    
-    # Generic Distribution Fitting
-    
+
+
+
 
     def fit(self, estimated_parameters):
-        
+
 
         fitted_distributions = {}
 
@@ -15,9 +15,9 @@ class DistributionFitter:
 
             return fitted_distributions
 
-        
-        # Normal
-       
+
+
+
 
         if "normal" in estimated_parameters:
 
@@ -52,9 +52,9 @@ class DistributionFitter:
 
                 pass
 
-       
-        # Lognormal
-        
+
+
+
 
         if "lognormal" in estimated_parameters:
 
@@ -100,9 +100,9 @@ class DistributionFitter:
 
                 pass
 
-        
-        # Gamma
-        
+
+
+
 
         if "gamma" in estimated_parameters:
 
@@ -148,9 +148,9 @@ class DistributionFitter:
 
                 pass
 
-        
-        # Weibull
-       
+
+
+
 
         if "weibull" in estimated_parameters:
 
@@ -196,9 +196,9 @@ class DistributionFitter:
 
                 pass
 
-        
-        # Exponential
-        
+
+
+
 
         if "exponential" in estimated_parameters:
 
@@ -238,9 +238,9 @@ class DistributionFitter:
 
         return fitted_distributions
 
-    
-    # Worker-Conditioned Distribution Fitting
-    
+
+
+
 
     def fit_worker_distributions(
         self,

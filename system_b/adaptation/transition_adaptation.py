@@ -32,7 +32,7 @@ class TransitionAdaptation:
                 "dirichlet_prior must be > 0."
             )
 
-        
+
         self.states: List[Any] = list(
             dict.fromkeys(states)
         )
@@ -45,17 +45,17 @@ class TransitionAdaptation:
             dirichlet_prior
         )
 
-        
-        # Shared observed transition history
-     
+
+
+
 
         self.transition_history: List[
             Transition
         ] = []
 
-       
-        # Sliding-window branch
-        
+
+
+
 
         self.window: deque[
             Transition
@@ -67,9 +67,9 @@ class TransitionAdaptation:
             Any, Dict[Any, float]
         ] = self._empty_matrix()
 
-       
-        # Bayesian branch
-        
+
+
+
 
         self.dirichlet_counts: Dict[
             Any, Dict[Any, float]
@@ -88,7 +88,7 @@ class TransitionAdaptation:
             Dict[str, Any]
         ] = None
 
-       
+
         self.sliding_window_evaluated = 0
         self.sliding_window_correct = 0
         self.bayesian_evaluated = 0
@@ -101,7 +101,7 @@ class TransitionAdaptation:
     def _empty_matrix(
         self,
     ) -> Dict[Any, Dict[Any, float]]:
-       
+
 
         return {
             state: {
@@ -111,12 +111,12 @@ class TransitionAdaptation:
             for state in self.states
         }
 
-   
+
 
     def _initialise_bayesian_prior(
         self,
     ) -> None:
-       
+
 
         for state in self.states:
 
@@ -191,16 +191,16 @@ class TransitionAdaptation:
             }
         )
 
-   
-    # Observation
-    
+
+
+
 
     def observe_transition(
         self,
         current_state: Any,
         next_state: Any,
     ) -> None:
-        
+
 
         transition = (
             current_state,
@@ -220,15 +220,15 @@ class TransitionAdaptation:
             transition
         )
 
-        
-        # Sliding Window
-        
+
+
+
 
         self._recalculate_sliding_window()
 
-       
-        # Bayesian Dirichlet
-        
+
+
+
 
         self._update_bayesian_counts(
             current_state,
@@ -293,7 +293,7 @@ class TransitionAdaptation:
         current_state: Any,
         next_state: Any,
     ) -> None:
-        
+
 
         if current_state not in self.dirichlet_counts:
             return
@@ -305,7 +305,7 @@ class TransitionAdaptation:
             current_state
         ][next_state] += 1.0
 
-    
+
 
     def _recalculate_bayesian_matrix(
         self,
@@ -337,14 +337,14 @@ class TransitionAdaptation:
 
         self.bayesian_matrix = matrix
 
-   
-    # Adaptation snapshot
-    
+
+
+
 
     def adapt(
         self,
     ) -> Dict[str, Any]:
-       
+
 
         self.adaptation_count += 1
 
@@ -373,16 +373,16 @@ class TransitionAdaptation:
             self.last_adaptation
         )
 
-  
-    # Prediction access
-   
+
+
+
 
     def get_sliding_window_probability(
         self,
         current_state: Any,
         next_state: Any,
     ) -> float:
-       
+
 
         return self.sliding_window_matrix.get(
             current_state,
@@ -398,7 +398,7 @@ class TransitionAdaptation:
         current_state: Any,
         next_state: Any,
     ) -> float:
-        
+
 
         return self.bayesian_matrix.get(
             current_state,
@@ -408,13 +408,13 @@ class TransitionAdaptation:
             0.0,
         )
 
-    # Matrix access
-   
+
+
 
     def get_sliding_window_matrix(
         self,
     ) -> Dict[Any, Dict[Any, float]]:
-       
+
 
         return {
             state: dict(
@@ -424,12 +424,12 @@ class TransitionAdaptation:
             in self.sliding_window_matrix.items()
         }
 
-    
+
 
     def get_bayesian_matrix(
         self,
     ) -> Dict[Any, Dict[Any, float]]:
-        
+
 
         return {
             state: dict(
@@ -439,24 +439,24 @@ class TransitionAdaptation:
             in self.bayesian_matrix.items()
         }
 
-    # History access
-  
+
+
 
     def get_transition_history(
         self,
     ) -> List[Transition]:
-       
+
 
         return list(
             self.transition_history
         )
 
-    
+
 
     def get_window_history(
         self,
     ) -> List[Transition]:
-       
+
 
         return list(
             self.window
@@ -466,27 +466,27 @@ class TransitionAdaptation:
     def get_state_space(
         self,
     ) -> List[Any]:
-        
+
 
         return list(
             self.states
         )
 
-    
+
 
     def get_adaptation_count(
         self,
     ) -> int:
-       
+
 
         return self.adaptation_count
 
-   
+
 
     def get_last_adaptation(
         self,
     ) -> Optional[Dict[str, Any]]:
-        
+
 
         if self.last_adaptation is None:
             return None
@@ -495,12 +495,12 @@ class TransitionAdaptation:
             self.last_adaptation
         )
 
-    
+
 
     def get_evaluation_metrics(
         self,
     ) -> Dict[str, Any]:
-        
+
         return {
             "sliding_window": {
                 "evaluated_predictions": self.sliding_window_evaluated,
@@ -525,14 +525,14 @@ class TransitionAdaptation:
     def get_branch_evaluation_history(
         self,
     ) -> List[Dict[str, Any]]:
-        
+
         return [dict(record) for record in self.branch_evaluation_history]
 
     def reset(
         self,
         preserve_bayesian_prior: bool = True,
     ) -> None:
-        
+
 
         self.transition_history.clear()
 

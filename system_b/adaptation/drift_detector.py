@@ -5,7 +5,7 @@ class DriftDetector:
         reference_value=0.5,
         threshold=5.0,
     ):
-        
+
 
         if reference_value < 0:
             raise ValueError(
@@ -17,9 +17,9 @@ class DriftDetector:
                 "threshold must be greater than zero."
             )
 
-        
-        # CUSUM Configuration
-        
+
+
+
 
         self.reference_value = float(
             reference_value
@@ -29,17 +29,17 @@ class DriftDetector:
             threshold
         )
 
-        
-        # CUSUM State
-        
+
+
+
 
         self.positive_cusum = 0.0
 
         self.negative_cusum = 0.0
 
-        
-        # Detection Statistics
-        
+
+
+
 
         self.observed_errors = 0
 
@@ -47,15 +47,15 @@ class DriftDetector:
 
         self.last_drift_direction = None
 
-      
-        # Most Recent Error
-       
+
+
+
 
         self.last_error = None
 
-   
-    # Observe Prediction Error
-    
+
+
+
 
     def observe(
         self,
@@ -68,9 +68,9 @@ class DriftDetector:
 
         self.observed_errors += 1
 
-       
-        # Positive CUSUM
-        
+
+
+
 
         self.positive_cusum = max(
             0.0,
@@ -79,9 +79,9 @@ class DriftDetector:
             - self.reference_value,
         )
 
-        
-        # Negative CUSUM
-       
+
+
+
 
         self.negative_cusum = min(
             0.0,
@@ -90,9 +90,9 @@ class DriftDetector:
             + self.reference_value,
         )
 
-        
-        # Positive Drift Detection
-      
+
+
+
 
         if (
             self.positive_cusum
@@ -109,9 +109,9 @@ class DriftDetector:
 
             return True
 
-       
-        # Negative Drift Detection
-        
+
+
+
 
         if (
             self.negative_cusum
@@ -130,27 +130,27 @@ class DriftDetector:
 
         return False
 
-    
-    # Internal CUSUM Reset
-    
+
+
+
 
     def __reset_cusum(
         self,
     ):
-        
+
 
         self.positive_cusum = 0.0
 
         self.negative_cusum = 0.0
 
-    
-    # Full Reset
-   
+
+
+
 
     def reset(
         self,
     ):
-       
+
 
         self.positive_cusum = 0.0
 
@@ -164,43 +164,43 @@ class DriftDetector:
 
         self.last_error = None
 
-    
+
 
     def get_positive_cusum(
         self,
     ):
-        
+
 
         return self.positive_cusum
 
-    
+
 
     def get_negative_cusum(
         self,
     ):
-        
+
 
         return self.negative_cusum
 
-    
+
 
     def get_observed_errors(
         self,
     ):
-        
+
 
         return self.observed_errors
 
-    
+
 
     def get_detected_drifts(
         self,
     ):
-        
+
 
         return self.detected_drifts
 
-    
+
 
     def get_last_drift_direction(
         self,
@@ -208,16 +208,16 @@ class DriftDetector:
 
         return self.last_drift_direction
 
- 
+
 
     def get_last_error(
         self,
     ):
-        
+
 
         return self.last_error
 
-    
+
 
     def get_state(
         self,
@@ -254,7 +254,7 @@ class DriftDetector:
     def __repr__(
         self,
     ):
-        
+
 
         return (
             "DriftDetector("

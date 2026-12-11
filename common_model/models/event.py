@@ -18,7 +18,7 @@ class Event:
 
     @property
     def worker_id(self) -> str | None:
-    
+
         worker_id = self.metadata.get("worker_id")
 
         if worker_id is None:
@@ -27,20 +27,20 @@ class Event:
         return str(worker_id)
 
     def to_dict(self) -> Dict[str, Any]:
-        
+
         data = asdict(self)
         data["event_type"] = self.event_type.value
         return data
 
     def to_json(self) -> str:
-        
+
         return json.dumps(
             self.to_dict(),
             indent=4,
         )
 
     def __str__(self) -> str:
-        
+
         worker_text = ""
 
         if self.worker_id is not None:

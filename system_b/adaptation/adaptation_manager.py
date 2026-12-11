@@ -4,9 +4,9 @@ from copy import deepcopy
 
 class AdaptationManager:
 
-   
-    # Supported Adaptive Transitions
-    
+
+
+
 
     ADAPTIVE_TRANSITIONS = {
         ("PROCESSING", "IDLE"),
@@ -18,14 +18,14 @@ class AdaptationManager:
         ("REPAIR", "SETUP"),
     }
 
-    
-    # Supported Adaptive Behaviour Channels
+
+
 
     ADAPTIVE_BEHAVIOUR_CHANNELS = {
         "INCOMING_JOB",
         "SETUP",
     }
-    
+
 
     def __init__(
         self,
@@ -36,15 +36,15 @@ class AdaptationManager:
         transition_adaptation=None,
     ):
 
-       
-        # Prototype CUSUM Detector
-       
+
+
+
 
         self.drift_detector = drift_detector
 
-       
-        # Machine-State Behavioural Adaptation Callback
-        
+
+
+
 
         self.adaptation_callback = adaptation_callback
 
@@ -69,42 +69,42 @@ class AdaptationManager:
         self.last_transition_drift_result = None
         self.last_transition_adaptation = None
 
-      
+
         self.transition_monitoring_history = []
         self.transition_adaptation_history = []
 
-        # Adaptation State
-       
+
+
 
         self.enabled = False
 
-       
-        # Transition-Specific Drift Detectors
-        
+
+
+
 
         self.drift_detectors = {}
 
-        
-        # Behaviour-Channel CUSUM Detectors
-       
+
+
+
 
         self.behaviour_drift_detectors = {}
 
-        
-        # Current Behaviour-Channel Episode Evidence
-     
+
+
+
 
         self.behaviour_episode_errors = {}
 
-       
-        # Last Behaviour-Channel Drift Evidence
-       
+
+
+
 
         self.last_behaviour_drift_evidence = {}
 
-        
-        # Behaviour-Channel Statistics
-       
+
+
+
 
         self.behaviour_observed_errors = defaultdict(int)
 
@@ -112,20 +112,20 @@ class AdaptationManager:
 
         self.behaviour_model_updates = defaultdict(int)
 
-       
-        # Current CUSUM Episode Evidence
+
+
 
         self.current_episode_errors = {}
 
-        
-        # Last Detected Drift Evidence
-        
+
+
+
 
         self.last_drift_evidence = {}
 
-       
-        # Adaptation Statistics
-       
+
+
+
 
         self.observed_errors = defaultdict(int)
 
@@ -133,42 +133,42 @@ class AdaptationManager:
 
         self.model_updates = defaultdict(int)
 
-       
+
 
         self.__create_transition_channels()
 
-   
-    # Transition Channel Creation
-    
+
+
+
 
     def __create_transition_channels(
         self,
     ):
 
-        # Machine-State Transition Channels
-       
+
+
 
         for transition in self.ADAPTIVE_TRANSITIONS:
 
-           
-            # Episode Evidence
-            
+
+
+
 
             self.current_episode_errors[
                 transition
             ] = []
 
-           
-            # Last Drift Evidence
-            
+
+
+
 
             self.last_drift_evidence[
                 transition
             ] = []
 
-           
-            # Drift Detector
-            
+
+
+
 
             if self.drift_detector is not None:
 
@@ -178,9 +178,9 @@ class AdaptationManager:
                     self.drift_detector
                 )
 
-        
-        # Behaviour-Channel CUSUM Channels
-        
+
+
+
 
         for channel in self.ADAPTIVE_BEHAVIOUR_CHANNELS:
 
@@ -200,39 +200,39 @@ class AdaptationManager:
                     self.drift_detector
                 )
 
-    
-    # Adaptation Control
-   
+
+
+
 
     def enable(
         self,
     ):
-        """
-        Enable adaptive synchronization.
 
-        Existing CUSUM states are preserved.
-        """
+
+
+
+
 
         self.enabled = True
 
-    
+
 
     def disable(
         self,
     ):
-       
+
 
         self.enabled = False
 
-    
-    # Callback Configuration
-    
+
+
+
 
     def set_adaptation_callback(
         self,
         callback,
     ):
-        
+
 
         if callback is not None and not callable(
             callback
@@ -243,9 +243,9 @@ class AdaptationManager:
 
         self.adaptation_callback = callback
 
-    
-    # Behavioural Adaptation Callback Configuration
-    
+
+
+
 
     def set_behaviour_adaptation_callback(
         self,
@@ -302,7 +302,7 @@ class AdaptationManager:
             channel,
         )
 
-   
+
 
     def is_supported_behaviour_channel(
         self,
@@ -320,9 +320,9 @@ class AdaptationManager:
             in self.ADAPTIVE_BEHAVIOUR_CHANNELS
         )
 
-    
-    # Behaviour Prediction Error Processing
-    
+
+
+
 
     def observe_behaviour_error(
         self,
@@ -330,17 +330,17 @@ class AdaptationManager:
         error,
     ):
 
-        
-        # 1. Adaptation Disabled
-       
+
+
+
 
         if not self.enabled:
 
             return None
 
-        
-        # 2. Identify Behaviour Channel
-        
+
+
+
 
         channel = (
             self.__make_behaviour_channel_key(
@@ -348,9 +348,9 @@ class AdaptationManager:
             )
         )
 
-       
-        # 3. Ignore Unsupported Channel
-        
+
+
+
 
         if (
             channel
@@ -359,25 +359,25 @@ class AdaptationManager:
 
             return None
 
-       
-        # 4. Normalize Error
-        
+
+
+
 
         error = float(
             error
         )
 
-        
-        # 5. Record Eligible Error
-        
+
+
+
 
         self.behaviour_observed_errors[
             channel
         ] += 1
 
-       
-        # 6. Store Current CUSUM Episode Evidence
-        
+
+
+
 
         self.behaviour_episode_errors[
             channel
@@ -385,9 +385,9 @@ class AdaptationManager:
             error
         )
 
-        
-        # 7. Obtain Channel-Specific Detector
-       
+
+
+
 
         drift_detector = (
             self.behaviour_drift_detectors.get(
@@ -395,9 +395,9 @@ class AdaptationManager:
             )
         )
 
-        
-        # 8. No Detector
-        
+
+
+
 
         if drift_detector is None:
 
@@ -422,9 +422,9 @@ class AdaptationManager:
                 "cusum_detected_drifts": None,
             }
 
-        
-        # 9. CUSUM Drift Detection
-       
+
+
+
 
         drift_detected = (
             drift_detector.observe(
@@ -432,9 +432,9 @@ class AdaptationManager:
             )
         )
 
-       
-        # 10. No Drift
-        
+
+
+
 
         if not drift_detected:
 
@@ -468,17 +468,17 @@ class AdaptationManager:
                 "cusum_reset": False,
             }
 
-       
-        # 11. Drift Detected
-        
+
+
+
 
         self.behaviour_detected_drifts[
             channel
         ] += 1
 
-       
-        # 12. Preserving Complete Drift Evidence
-      
+
+
+
 
         drift_evidence = list(
             self.behaviour_episode_errors[
@@ -492,9 +492,9 @@ class AdaptationManager:
             drift_evidence
         )
 
-        
-        # 13. Drift Direction
-        
+
+
+
 
         drift_direction = (
             drift_detector
@@ -506,9 +506,9 @@ class AdaptationManager:
             else None
         )
 
-        
-        # 14. Trigger Behavioural Adaptation
-        
+
+
+
 
         adaptation_triggered = (
             self.behaviour_adaptation_callback
@@ -547,17 +547,17 @@ class AdaptationManager:
                     repr(exc)
                 )
 
-       
-        # 15. Start a New CUSUM Episode
-       
+
+
+
 
         self.behaviour_episode_errors[
             channel
         ] = []
 
-       
-        # 16. Return Complete Result
-       
+
+
+
 
         return {
             "behaviour_channel": channel,
@@ -592,15 +592,15 @@ class AdaptationManager:
             "cusum_reset": True,
         }
 
-   
-    # Behaviour Episode Evidence Access
-   
+
+
+
 
     def get_current_behaviour_episode_errors(
         self,
         behaviour_channel=None,
     ):
-        
+
 
         if behaviour_channel is not None:
 
@@ -627,15 +627,15 @@ class AdaptationManager:
             ) in self.behaviour_episode_errors.items()
         }
 
-    
-    # Last Behaviour Drift Evidence Access
-    
+
+
+
 
     def get_last_behaviour_drift_evidence(
         self,
         behaviour_channel=None,
     ):
-        
+
 
         if behaviour_channel is not None:
 
@@ -662,15 +662,15 @@ class AdaptationManager:
             ) in self.last_behaviour_drift_evidence.items()
         }
 
-    
-    # Behaviour Error Statistics
-    
+
+
+
 
     def get_behaviour_observed_errors(
         self,
         behaviour_channel=None,
     ):
-       
+
 
         if behaviour_channel is not None:
 
@@ -689,15 +689,15 @@ class AdaptationManager:
             self.behaviour_observed_errors.values()
         )
 
-  
-    # Behaviour Drift Statistics
-   
+
+
+
 
     def get_behaviour_detected_drifts(
         self,
         behaviour_channel=None,
     ):
-        
+
 
         if behaviour_channel is not None:
 
@@ -716,15 +716,15 @@ class AdaptationManager:
             self.behaviour_detected_drifts.values()
         )
 
-   
-    # Behaviour Model Update Statistics
-   
+
+
+
 
     def get_behaviour_model_updates(
         self,
         behaviour_channel=None,
     ):
-        
+
 
         if behaviour_channel is not None:
 
@@ -743,15 +743,15 @@ class AdaptationManager:
             self.behaviour_model_updates.values()
         )
 
-    
-    # Behaviour CUSUM Summary
-  
+
+
+
 
     def get_behaviour_cusum_summary(
         self,
         behaviour_channel,
     ):
-        
+
 
         channel = (
             self.__make_behaviour_channel_key(
@@ -831,14 +831,14 @@ class AdaptationManager:
             ),
         }
 
-    
-    # Behaviour Summary
-    
+
+
+
 
     def get_behaviour_summary(
         self,
     ):
-        
+
 
         summary = {}
 
@@ -880,16 +880,16 @@ class AdaptationManager:
 
         return summary
 
-   
-    # Transition Identification
-    
+
+
+
 
     @staticmethod
     def __make_transition_key(
         current_state,
         next_state,
     ):
-        
+
 
         if hasattr(
             current_state,
@@ -912,16 +912,16 @@ class AdaptationManager:
             str(next_state),
         )
 
-    
-    # Supported Transition Check
-   
+
+
+
 
     def is_supported_transition(
         self,
         current_state,
         next_state,
     ):
-        
+
 
         transition = (
             self.__make_transition_key(
@@ -935,9 +935,9 @@ class AdaptationManager:
             in self.ADAPTIVE_TRANSITIONS
         )
 
-    
-    # Prediction Error Processing
-    
+
+
+
 
     def observe_transition(
         self,
@@ -945,7 +945,7 @@ class AdaptationManager:
         next_state,
         probability,
     ):
-        
+
 
         if (
             not self.enabled
@@ -965,7 +965,7 @@ class AdaptationManager:
         self.transition_observations += 1
         self.last_transition_drift_result = dict(result)
 
-       
+
         transition_record = dict(result)
         transition_record.update(
             {
@@ -1006,7 +1006,7 @@ class AdaptationManager:
 
         self.transition_detected_drifts += 1
 
-        
+
         transition_record["drift_detected"] = True
         self.transition_monitoring_history.append(
             transition_record
@@ -1046,7 +1046,7 @@ class AdaptationManager:
                     "error": repr(exc),
                 }
 
-        
+
         self.transition_drift_detector.reset()
 
         return {
@@ -1060,9 +1060,9 @@ class AdaptationManager:
             "adaptation": adaptation_result,
         }
 
-    
-    # Prediction Error Processing
-    
+
+
+
 
     def observe_error(
         self,
@@ -1071,17 +1071,17 @@ class AdaptationManager:
         error,
     ):
 
-        
-        # 1. Adaptation Disabled
-        
+
+
+
 
         if not self.enabled:
 
             return None
 
-        
-        # 2. Identify Transition
-        
+
+
+
 
         transition = (
             self.__make_transition_key(
@@ -1090,9 +1090,9 @@ class AdaptationManager:
             )
         )
 
-        
-        # 3. Ignoring Unsupported Transition
-       
+
+
+
 
         if (
             transition
@@ -1101,25 +1101,25 @@ class AdaptationManager:
 
             return None
 
-       
-        # 4. Normalize Error
-       
+
+
+
 
         error = float(
             error
         )
 
-        
-        # 5. Record Eligible Error
-        
+
+
+
 
         self.observed_errors[
             transition
         ] += 1
 
-       
-        # 6. Store Current CUSUM Episode Evidence
-        
+
+
+
 
         self.current_episode_errors[
             transition
@@ -1127,9 +1127,9 @@ class AdaptationManager:
             error
         )
 
-        
-        # 7. Obtain Transition-Specific Detector
-       
+
+
+
 
         drift_detector = (
             self.drift_detectors.get(
@@ -1137,9 +1137,9 @@ class AdaptationManager:
             )
         )
 
-        
-        # No Detector
-        
+
+
+
 
         if drift_detector is None:
 
@@ -1164,9 +1164,9 @@ class AdaptationManager:
                 "cusum_detected_drifts": None,
             }
 
-       
-        # 8. CUSUM Drift Detection
-        
+
+
+
 
         drift_detected = (
             drift_detector.observe(
@@ -1174,9 +1174,9 @@ class AdaptationManager:
             )
         )
 
-        
-        # 9. No Drift
-       
+
+
+
 
         if not drift_detected:
 
@@ -1210,17 +1210,17 @@ class AdaptationManager:
                 "cusum_reset": False,
             }
 
-       
-        # 10. Drift Detected
-        
+
+
+
 
         self.detected_drifts[
             transition
         ] += 1
 
-        
-        # 11. Preserve Complete Drift Evidence
-       
+
+
+
 
         drift_evidence = list(
             self.current_episode_errors[
@@ -1234,9 +1234,9 @@ class AdaptationManager:
             drift_evidence
         )
 
-       
-        # 12. Drift Direction
-        
+
+
+
 
         drift_direction = (
             drift_detector
@@ -1248,9 +1248,9 @@ class AdaptationManager:
             else None
         )
 
-        
-        # 13. Trigger Behavioural Adaptation
-        
+
+
+
 
         adaptation_triggered = (
             self.adaptation_callback is not None
@@ -1295,17 +1295,17 @@ class AdaptationManager:
 
             adaptation_error = None
 
-        
-        # 14. Start a New CUSUM Episode
-        
+
+
+
 
         self.current_episode_errors[
             transition
         ] = []
 
-        
-        # 15. Return Complete Adaptation Result
-        
+
+
+
 
         return {
             "transition": transition,
@@ -1340,9 +1340,9 @@ class AdaptationManager:
             "cusum_reset": True,
         }
 
-    
-    # Internal Detector Statistics
-    
+
+
+
 
     @staticmethod
     def __get_detector_observed_errors(
@@ -1369,7 +1369,7 @@ class AdaptationManager:
 
         return None
 
-    
+
 
     @staticmethod
     def __get_detector_detected_drifts(
@@ -1396,9 +1396,9 @@ class AdaptationManager:
 
         return None
 
-    
-    # Episode Evidence Access
-    
+
+
+
 
     def get_current_episode_errors(
         self,
@@ -1406,9 +1406,9 @@ class AdaptationManager:
         next_state=None,
     ):
 
-        
-        # Specific Transition
-       
+
+
+
 
         if (
             current_state is not None
@@ -1429,9 +1429,9 @@ class AdaptationManager:
                 )
             )
 
-        
-        # All Transitions
-        
+
+
+
 
         return {
             transition: list(
@@ -1443,9 +1443,9 @@ class AdaptationManager:
             ) in self.current_episode_errors.items()
         }
 
-    
-    # Last Drift Evidence Access
-    
+
+
+
 
     def get_last_drift_evidence(
         self,
@@ -1453,9 +1453,9 @@ class AdaptationManager:
         next_state=None,
     ):
 
-        
-        # Specific Transition
-        
+
+
+
 
         if (
             current_state is not None
@@ -1476,9 +1476,9 @@ class AdaptationManager:
                 )
             )
 
-       
-        # All Transitions
-        
+
+
+
 
         return {
             transition: list(
@@ -1490,16 +1490,16 @@ class AdaptationManager:
             ) in self.last_drift_evidence.items()
         }
 
-    
-    # Error Statistics
-    
+
+
+
 
     def get_observed_errors(
         self,
         current_state=None,
         next_state=None,
     ):
-        
+
 
         if (
             current_state is not None
@@ -1522,16 +1522,16 @@ class AdaptationManager:
             self.observed_errors.values()
         )
 
-    
-    # Drift Statistics
-    
+
+
+
 
     def get_detected_drifts(
         self,
         current_state=None,
         next_state=None,
     ):
-        
+
 
         if (
             current_state is not None
@@ -1554,9 +1554,9 @@ class AdaptationManager:
             self.detected_drifts.values()
         )
 
-    
-    # Behavioural Model Update Statistics
-    
+
+
+
 
     def get_model_updates(
         self,
@@ -1585,9 +1585,9 @@ class AdaptationManager:
             self.model_updates.values()
         )
 
-    
-    # CUSUM Summary
-    
+
+
+
 
     def get_cusum_summary(
         self,
@@ -1678,9 +1678,9 @@ class AdaptationManager:
             ),
         }
 
-    
-    # Transition Summary
-    
+
+
+
 
     def get_transition_summary(
         self,
@@ -1745,16 +1745,16 @@ class AdaptationManager:
 
         return summary
 
-    
-    # Reset Transition Channel
-    
+
+
+
 
     def reset_transition(
         self,
         current_state,
         next_state,
     ):
-        
+
 
         transition = (
             self.__make_transition_key(
@@ -1763,9 +1763,9 @@ class AdaptationManager:
             )
         )
 
-        
-        # Reset Detector
-        
+
+
+
 
         detector = (
             self.drift_detectors.get(
@@ -1782,9 +1782,9 @@ class AdaptationManager:
 
                 detector.reset()
 
-        
-        # Clear Current Episode
-        
+
+
+
 
         if transition in (
             self.current_episode_errors
@@ -1794,9 +1794,9 @@ class AdaptationManager:
                 transition
             ] = []
 
-        
-        # Clear Last Drift Evidence
-        
+
+
+
 
         if transition in (
             self.last_drift_evidence
@@ -1806,15 +1806,15 @@ class AdaptationManager:
                 transition
             ] = []
 
-    
-    # Reset Behaviour Channel
-    
+
+
+
 
     def reset_behaviour_channel(
         self,
         behaviour_channel,
     ):
-    
+
 
         channel = (
             self.__make_behaviour_channel_key(
@@ -1829,9 +1829,9 @@ class AdaptationManager:
 
             return False
 
-        
-        # Reset Detector
-        
+
+
+
 
         detector = (
             self.behaviour_drift_detectors.get(
@@ -1848,17 +1848,17 @@ class AdaptationManager:
 
                 detector.reset()
 
-       
-        # Clear Current Episode
-        
+
+
+
 
         self.behaviour_episode_errors[
             channel
         ] = []
 
-        
-        # Clear Last Drift Evidence
-        
+
+
+
 
         self.last_behaviour_drift_evidence[
             channel
@@ -1871,7 +1871,7 @@ class AdaptationManager:
     def get_transition_monitoring_history(
         self,
     ):
-        
+
         return [
             dict(record)
             for record in self.transition_monitoring_history
@@ -1880,19 +1880,19 @@ class AdaptationManager:
     def get_transition_adaptation_history(
         self,
     ):
-        
+
         return [
             dict(record)
             for record in self.transition_adaptation_history
         ]
 
-    # Transition Drift Summary
-    
+
+
 
     def get_transition_drift_summary(
         self,
     ):
-        
+
 
         confirmed_history_drifts = sum(
             1
@@ -1900,7 +1900,7 @@ class AdaptationManager:
             if record.get("drift_detected", False)
         )
 
-        
+
         detected_drifts = max(
             self.transition_detected_drifts,
             confirmed_history_drifts,
@@ -1923,9 +1923,9 @@ class AdaptationManager:
             "detector": self.transition_drift_detector.get_status(),
         }
 
-    
-    # Transition Adaptation Summary
-    
+
+
+
 
     def get_transition_adaptation_summary(
         self,
@@ -1966,7 +1966,7 @@ class AdaptationManager:
     def get_transition_branch_evaluation_history(
         self,
     ):
-        """Return the Point-4 side-by-side branch evaluation history."""
+
         if self.transition_adaptation is None:
             return []
         return self.transition_adaptation.get_branch_evaluation_history()
@@ -2004,9 +2004,9 @@ class AdaptationManager:
         self.transition_adaptation_history.clear()
 
 
-        
-        # Reset Transition Channels
-        
+
+
+
 
         for transition in (
             self.ADAPTIVE_TRANSITIONS
@@ -2017,9 +2017,9 @@ class AdaptationManager:
                 transition[1],
             )
 
-        
-        # Reset Behaviour Channels
-        
+
+
+
 
         for channel in (
             self.ADAPTIVE_BEHAVIOUR_CHANNELS
@@ -2029,9 +2029,9 @@ class AdaptationManager:
                 channel
             )
 
-        
-        # Reset Statistics
-        
+
+
+
 
         self.observed_errors.clear()
 
@@ -2045,14 +2045,14 @@ class AdaptationManager:
 
         self.behaviour_model_updates.clear()
 
-   
-    # Reset Statistics Only
-    
+
+
+
 
     def reset_statistics(
         self,
     ):
-        
+
         self.transition_observations = 0
         self.transition_detected_drifts = 0
         self.last_transition_drift_result = None
@@ -2073,55 +2073,55 @@ class AdaptationManager:
 
         self.behaviour_model_updates.clear()
 
-    
-    # Adaptation State
-    
+
+
+
 
     def is_enabled(
         self,
     ):
-        """
-        Return True when adaptive synchronization is enabled.
-        """
+
+
+
 
         return self.enabled
 
-    
-    # Supported Transitions
-    
+
+
+
 
     def get_supported_transitions(
         self,
     ):
-        
+
 
         return set(
             self.ADAPTIVE_TRANSITIONS
         )
 
-    
-    # Supported Behaviour Channels
-    
+
+
+
 
     def get_supported_behaviour_channels(
         self,
     ):
-        
+
 
         return set(
             self.ADAPTIVE_BEHAVIOUR_CHANNELS
         )
 
-    
-    # Detector Access
-    
+
+
+
 
     def get_drift_detector(
         self,
         current_state,
         next_state,
     ):
-        
+
 
         transition = (
             self.__make_transition_key(
@@ -2134,15 +2134,15 @@ class AdaptationManager:
             transition
         )
 
-    
-    # Behaviour Detector Access
-    
+
+
+
 
     def get_behaviour_drift_detector(
         self,
         behaviour_channel,
     ):
-        
+
 
         channel = (
             self.__make_behaviour_channel_key(
@@ -2156,27 +2156,27 @@ class AdaptationManager:
             )
         )
 
-    
-    # Complete Adaptation Summary
-    
+
+
+
 
     def get_summary(
         self,
     ):
-        
+
 
         return {
-            
-            # Point 3: Categorical Transition Drift
-           
+
+
+
 
             "transition_drift_monitoring": (
                 self.get_transition_drift_summary()
             ),
 
-            
-            # Point 4: Parallel Transition Adaptation
-            
+
+
+
 
             "transition_adaptation": (
                 self.get_transition_adaptation_summary()
@@ -2184,25 +2184,25 @@ class AdaptationManager:
 
             "enabled": self.enabled,
 
-            
-            # Machine-State Transition Adaptation
-            
+
+
+
 
             "transitions": (
                 self.get_transition_summary()
             ),
 
-            
-            # Behavioural Timing Adaptation
-            
+
+
+
 
             "behaviour_channels": (
                 self.get_behaviour_summary()
             ),
 
-            
-            # Aggregate Statistics
-           
+
+
+
 
             "total_observed_errors": (
                 self.get_observed_errors()
@@ -2229,12 +2229,12 @@ class AdaptationManager:
             ),
         }
 
-    
+
 
     def __repr__(
         self,
     ):
-        
+
 
         return (
             "AdaptationManager("

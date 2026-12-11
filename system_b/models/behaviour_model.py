@@ -7,9 +7,9 @@ class WorkerBehaviourModel:
 
     worker_id: str = ""
 
-    
-    # Setup Behaviour
-    
+
+
+
 
     mean_setup_time: float = 0.0
 
@@ -23,9 +23,9 @@ class WorkerBehaviourModel:
 
     setup_p_value: float = 0.0
 
-   
-    # Processing Behaviour
-    
+
+
+
 
     processing_mean: float = 0.0
 
@@ -39,9 +39,9 @@ class WorkerBehaviourModel:
 
     processing_p_value: float = 0.0
 
-    
-    # Fault Response Behaviour
-    
+
+
+
 
     mean_fault_response_time: float = 0.0
 
@@ -55,9 +55,9 @@ class WorkerBehaviourModel:
 
     fault_response_p_value: float = 0.0
 
-   
-    # Repair Behaviour
-    
+
+
+
 
     mean_repair_time: float = 0.0
 
@@ -71,9 +71,9 @@ class WorkerBehaviourModel:
 
     repair_p_value: float = 0.0
 
-   
-    # Worker Observation Information
-    
+
+
+
 
     observed_setups: int = 0
 
@@ -87,9 +87,9 @@ class WorkerBehaviourModel:
 @dataclass
 class BehaviourModel:
 
-   
-    # Job Arrival Behaviour
-  
+
+
+
 
     mean_interarrival_time: float = 0.0
 
@@ -97,9 +97,9 @@ class BehaviourModel:
 
     interarrival_distribution: Any = None
 
-   
-    # Setup Behaviour
-   
+
+
+
 
     mean_setup_time: float = 0.0
 
@@ -107,9 +107,9 @@ class BehaviourModel:
 
     setup_distribution: Any = None
 
-    
-    # Idle Behaviour
-   
+
+
+
 
     mean_idle_time: float = 0.0
 
@@ -117,9 +117,9 @@ class BehaviourModel:
 
     idle_distribution: Any = None
 
-   
-    # Processing Behaviour
-   
+
+
+
 
     processing_mean: float = 0.0
 
@@ -127,9 +127,9 @@ class BehaviourModel:
 
     processing_distribution: Any = None
 
-    
-    # Queue / Waiting Behaviour
-    
+
+
+
 
     mean_waiting_time: float = 0.0
 
@@ -137,9 +137,9 @@ class BehaviourModel:
 
     waiting_distribution: Any = None
 
-    
-    # Faulted Behaviour
-    
+
+
+
 
     mean_fault_response_time: float = 0.0
 
@@ -147,8 +147,8 @@ class BehaviourModel:
 
     fault_response_distribution: Any = None
 
-    # Repair Behaviour
-    
+
+
 
     mean_repair_time: float = 0.0
 
@@ -156,31 +156,31 @@ class BehaviourModel:
 
     repair_distribution: Any = None
 
-    
-    # Failure Behaviour
-    
+
+
+
 
     failure_probability: float = 0.0
 
     mean_time_between_failures: float = 0.0
 
-    
-    # Worker-Dependent Behaviour
-    
+
+
+
 
     worker_behaviours: Dict[str, WorkerBehaviourModel] = field(
         default_factory=dict
     )
 
-   
-    # Behaviour Drift
-  
+
+
+
 
     processing_drift: float = 0.0
 
-    
-    # Learning / Observation Information
-    
+
+
+
 
     observed_jobs: int = 0
 
@@ -192,9 +192,9 @@ class BehaviourModel:
 
     observed_repairs: int = 0
 
-    
-    # Best Statistical Models
-    
+
+
+
 
     interarrival_best_fit: str = ""
 
@@ -210,9 +210,9 @@ class BehaviourModel:
 
     repair_best_fit: str = ""
 
-    
-    # Goodness-of-Fit Statistics
-    
+
+
+
 
     interarrival_ks_statistic: float = 0.0
 

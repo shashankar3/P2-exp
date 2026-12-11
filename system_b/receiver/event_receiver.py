@@ -12,10 +12,10 @@ from system_b.prediction.markov_chain import MarkovChain
 
 
 class EventReceiver:
-   
 
-    # EVENTS THAT CAN PRODUCE OPERATIONAL STATE TRANSITIONS
-   
+
+
+
 
     STATE_TRANSITION_EVENTS = {
         EventType.JOB_START,
@@ -45,151 +45,163 @@ class EventReceiver:
         )
         self.adaptation_manager = adaptation_manager
 
-       
+
         self.markov_chain = markov_chain
 
-       
-        # Learning
-       
+
+
+
 
         self.learning_enabled = True
 
-       
-        # Validation
-       
+
+
+
 
         self.validation_enabled = False
 
-        
-        # Rolling prediction
-        
+
+
+
 
         self.prediction_callback = None
         self.rolling_prediction_enabled = False
 
-   
-    # LEARNING CONTROL
-   
+
+
+        self.total_events_received = 0
+
+    def reset_event_counter(self):
+
+        self.total_events_received = 0
+
+    def get_event_count(self):
+
+        return self.total_events_received
+
+
+
+
 
     def enable_learning(self):
-        """Enable behavioural learning."""
+
         self.learning_enabled = True
 
-    # =====================================================
+
 
     def disable_learning(self):
-        """Disable behavioural learning."""
+
         self.learning_enabled = False
 
-    
-    # VALIDATION CONTROL
-    
+
+
+
 
     def enable_validation(self):
-        """Enable prediction validation."""
+
         self.validation_enabled = True
 
-    # =====================================================
+
 
     def disable_validation(self):
-        """Disable prediction validation."""
+
         self.validation_enabled = False
 
-    
-    # ADAPTATION CONTROL
-   
+
+
+
 
     def enable_adaptation(self):
-        
+
         self.adaptation_manager.enable()
 
-    # =====================================================
+
 
     def disable_adaptation(self):
-        
+
         self.adaptation_manager.disable()
 
-   
-    # ROLLING PREDICTION CONTROL
-   
+
+
+
 
     def set_prediction_callback(self, callback):
-        
+
         self.prediction_callback = callback
 
-    # =====================================================
+
 
     def enable_rolling_prediction(self):
-        
+
         self.rolling_prediction_enabled = True
 
-    # =====================================================
+
 
     def disable_rolling_prediction(self):
-       
+
         self.rolling_prediction_enabled = False
 
-   
-    # STATE TRANSITION EVENT DETECTION
-  
+
+
+
 
     def is_state_transition_event(self, event):
-       
+
 
         return event.event_type in self.STATE_TRANSITION_EVENTS
 
-   
-    # EVENT to MACHINE STATE MAPPING
-    
+
+
+
 
     def state_from_event(self, event):
-        
+
 
         event_type = event.event_type
 
-        
-        # Job starts.
-       
+
+
+
 
         if event_type == EventType.JOB_START:
             return MachineState.PROCESSING
 
-       
-        # SETUP starts.
-        
+
+
+
 
         if event_type == EventType.SETUP_STARTED:
             return MachineState.SETUP
 
-        # SETUP completes and processing begins.
-       
+
+
 
         if event_type == EventType.SETUP_COMPLETED:
             return self.synchronizer.state.machine_state
 
-        # Job completes and machine becomes idle.
-       
+
+
 
         if event_type == EventType.JOB_COMPLETED:
             return MachineState.IDLE
 
-        # Machine failure.
-       
+
+
 
         if event_type == EventType.FAILURE_DETECTED:
             return MachineState.FAULTED
 
-        # Repair begins.
-        
+
+
 
         if event_type == EventType.REPAIR_STARTED:
             return MachineState.REPAIR
 
-        # Repair completes.
-       
+
+
 
         if event_type == EventType.REPAIR_COMPLETED:
-            
+
             if self.synchronizer.pre_failure_state is not None:
                 return self.synchronizer.pre_failure_state
             return self.synchronizer.state.machine_state
@@ -204,16 +216,16 @@ class EventReceiver:
 
         return None
 
-    
-    # ACTUAL STATE TRANSITION DETECTION
-    
+
+
+
 
     def is_actual_state_transition(
         self,
         previous_state,
         new_state,
     ):
-        
+
 
         if new_state is None:
             return False
@@ -223,24 +235,26 @@ class EventReceiver:
 
         return previous_state != new_state
 
-   
-    # RECEIVE EVENT
-    
+
+
+
 
     def receive(self, event):
-       
 
-        
-        # 1. DETERMINE CANDIDATE STATE
-       
+
+        self.total_events_received += 1
+        event_sequence_number = self.total_events_received
+
+
+
 
         candidate_state = self.state_from_event(event)
 
-        # State before processing this event.
+
         previous_state = self.synchronizer.state.machine_state
 
-        # 2. DETERMINE GENUINE STATE TRANSITION
-      
+
+
 
         is_transition_event = self.is_state_transition_event(
             event
@@ -254,8 +268,8 @@ class EventReceiver:
             )
         )
 
-        # POINT 3: PRE-UPDATE TRANSITION PROBABILITY
-    
+
+
 
         transition_probability = None
 
@@ -272,15 +286,15 @@ class EventReceiver:
                 )
             )
 
-       
-        # VALIDATION RESULT
-        
+
+
+
 
         validation_result = None
 
-       
-        # 3. VALIDATE ACTIVE PREDICTION
-       
+
+
+
 
         if (
             self.validation_enabled
@@ -313,36 +327,36 @@ class EventReceiver:
                 )
             )
 
-        
-        # 4. SYNCHRONIZE SYSTEM B
-        
+
+
+
 
         self.synchronizer.synchronize(event)
 
-       
-        # 5. RECORD EVENT
-        
+
+
+
 
         if self.validation_enabled:
             self.prediction_validator.record_event(event)
 
-        
-        # 6. BEHAVIOURAL LEARNING
-        
+
+
+
 
         if self.learning_enabled:
 
-            
+
             self.behaviour_estimator.observe(event)
 
-            
+
             self.behaviour_estimator.observe_state_transition(
                 self.synchronizer.state.machine_state
             )
 
-        
-        # 7. ADAPTIVE DRIFT MONITORING
-        
+
+
+
 
         adaptation_result = None
 
@@ -372,9 +386,9 @@ class EventReceiver:
                 )
             )
 
-       
-        # 8. GENERATE NEXT ROLLING PREDICTION
-        
+
+
+
 
         if (
             self.validation_enabled
@@ -385,11 +399,13 @@ class EventReceiver:
 
             self.prediction_callback()
 
-        
-        # RETURN RESULTS
-        
+
+
+
 
         return {
+            "event_sequence_number": event_sequence_number,
+            "total_events_received": self.total_events_received,
             "validation_result": validation_result,
             "adaptation_result": adaptation_result,
             "transition_adaptation_result": (

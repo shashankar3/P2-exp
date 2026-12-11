@@ -3,7 +3,7 @@ import random
 
 
 class BehaviourEngine:
-    
+
 
     def __init__(
         self,
@@ -11,9 +11,9 @@ class BehaviourEngine:
         processing_time_std: float = 1.0,
         drift_per_job: float = 0.2,
 
-       
-        # Failure behaviour
-        
+
+
+
 
         failure_probability: float = 0.25,
 
@@ -23,16 +23,16 @@ class BehaviourEngine:
         repair_time_mean: float = 3.0,
         repair_time_std: float = 0.5,
 
-        
-        # Generated worker behaviour
-        
+
+
+
 
         worker_profiles: dict[str, dict] | None = None,
     ):
 
-       
-        # Machine behaviour
-       
+
+
+
 
         self.processing_time_mean = (
             processing_time_mean
@@ -44,12 +44,12 @@ class BehaviourEngine:
 
         self.drift_per_job = drift_per_job
 
-        # Number of completed jobs
+
         self.completed_jobs = 0
 
-      
-        # Failure behaviour
-       
+
+
+
 
         self.failure_probability = (
             failure_probability
@@ -71,21 +71,21 @@ class BehaviourEngine:
             repair_time_std
         )
 
-        
-        # Worker behaviour
-        
+
+
+
         self.worker_profiles = (
             worker_profiles
             if worker_profiles is not None
             else {}
         )
 
-    
-    # Machine Processing Behaviour
-   
+
+
+
 
     def sample_processing_time(self) -> float:
-        
+
 
         current_mean = (
             self.processing_time_mean
@@ -103,15 +103,15 @@ class BehaviourEngine:
             sampled_time,
         )
 
-   
-    # Worker Behaviour
-    
+
+
+
 
     def _get_worker_profile(
         self,
         worker_id: str,
     ) -> dict:
-        
+
 
         if worker_id not in self.worker_profiles:
             raise KeyError(
@@ -123,15 +123,15 @@ class BehaviourEngine:
             worker_id
         ]
 
-   
-    # Setup time
-    
+
+
+
 
     def sample_setup_time(
         self,
         worker_id: str,
     ) -> float:
-        
+
 
         profile = self._get_worker_profile(
             worker_id
@@ -147,15 +147,15 @@ class BehaviourEngine:
             sampled_time,
         )
 
-    
-    # Worker processing contribution
-    
+
+
+
 
     def sample_worker_processing_time(
         self,
         worker_id: str,
     ) -> float:
-       
+
 
         profile = self._get_worker_profile(
             worker_id
@@ -175,15 +175,15 @@ class BehaviourEngine:
             sampled_time,
         )
 
-    
-    # Worker repair response
-   
+
+
+
 
     def sample_worker_repair_response_time(
         self,
         worker_id: str,
     ) -> float:
-        
+
 
         profile = self._get_worker_profile(
             worker_id
@@ -203,22 +203,22 @@ class BehaviourEngine:
             sampled_time,
         )
 
-    
-    # Failure Behaviour
-    
+
+
+
 
     def should_fail(self) -> bool:
-        
+
 
         return (
             random.random()
             < self.failure_probability
         )
 
-    # -----------------------------------------------------
+
 
     def sample_idle_failure_wait_time(self) -> float:
-        
+
 
         if self.failure_probability <= 0:
             return float("inf")
@@ -231,26 +231,26 @@ class BehaviourEngine:
             self.processing_time_mean,
         )
 
-        # P(failure within reference_time) = p
-        # => lambda = -ln(1-p) / reference_time
+
+
         hazard_rate = (
             -math.log(
                 1.0 - self.failure_probability
             ) / reference_time
         )
 
-        # Exponential time-to-failure.
+
         return random.expovariate(
             hazard_rate
         )
 
-    # -----------------------------------------------------
+
 
     def sample_failure_time(
         self,
         processing_time: float,
     ) -> float:
-        
+
 
         if processing_time <= 0:
             return 0.0
@@ -263,10 +263,10 @@ class BehaviourEngine:
             processing_time - 0.1,
         )
 
-    # -----------------------------------------------------
+
 
     def sample_response_time(self) -> float:
-        
+
 
         sampled_time = random.gauss(
             self.response_time_mean,
@@ -278,13 +278,13 @@ class BehaviourEngine:
             sampled_time,
         )
 
-    # -----------------------------------------------------
+
 
     def sample_repair_time(
         self,
         worker_id: str,
     ) -> float:
-       
+
 
         machine_repair_time = random.gauss(
             self.repair_time_mean,
@@ -314,21 +314,21 @@ class BehaviourEngine:
             sampled_time,
         )
 
-   
-    # Job Completion
-   
+
+
+
 
     def job_completed(self):
-        
+
 
         self.completed_jobs += 1
 
-   
-    # Hidden State
-    
+
+
+
 
     def get_hidden_state(self):
-        
+
 
         return {
             "current_mean_processing_time": (

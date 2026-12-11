@@ -30,30 +30,30 @@ class Workstation:
             behaviour_engine
         )
 
-        # Optional connection to System B
+
         self.event_receiver = (
             event_receiver
         )
 
-        # Function supplied by WorkerGenerator.
-        
+
+
         self.worker_job_limit_sampler = (
             worker_job_limit_sampler
         )
 
-        
-        # Machine resource
-        
+
+
+
 
         self.machine = simpy.Resource(
             env,
             capacity=1,
         )
 
-        
-        # Hidden machine operational state / idle-failure gate
-        
-        
+
+
+
+
         self.operational_gate = simpy.Resource(
             env,
             capacity=1,
@@ -61,22 +61,22 @@ class Workstation:
 
         self.machine_state = "IDLE"
 
-        # Background hidden failure process. 
+
         self.idle_failure_process = env.process(
             self._idle_failure_process()
         )
 
-       
-        # Event management
-        
+
+
+
 
         self.event_counter = 0
 
         self.event_log = []
 
-       
-        # Workers
-        
+
+
+
 
         if not workers:
             raise ValueError(
@@ -92,8 +92,8 @@ class Workstation:
 
         self.worker_job_limit = 0
 
-        # Ground-truth diagnostic data.
-       
+
+
         self.worker_change_log = []
 
 
@@ -101,16 +101,16 @@ class Workstation:
             initial=True
         )
 
-   
-    # Worker Management
-    
+
+
+
 
 
     def _idle_failure_process(self):
-       
+
 
         while True:
-           
+
             wait_time = (
                 self.behaviour_engine
                 .sample_idle_failure_wait_time()
@@ -120,11 +120,11 @@ class Workstation:
                 wait_time
             )
 
-         
+
             if self.machine_state != "IDLE":
                 continue
 
-           
+
             with self.operational_gate.request() as gate_request:
                 yield gate_request
 
@@ -133,7 +133,7 @@ class Workstation:
 
                 self.machine_state = "FAULTED"
 
-                
+
                 worker_metadata = (
                     self.get_worker_metadata()
                 )
@@ -144,7 +144,7 @@ class Workstation:
                     metadata=worker_metadata,
                 )
 
-               
+
                 worker = self.active_worker
 
                 if worker is not None:
@@ -187,14 +187,14 @@ class Workstation:
                     metadata=worker_metadata,
                 )
 
-               
+
                 self.machine_state = "IDLE"
 
     def change_worker(
         self,
         initial: bool = False,
     ):
-        
+
 
         previous_worker = (
             self.active_worker
@@ -213,7 +213,7 @@ class Workstation:
         if not available_workers:
             available_workers = self.workers
 
-        
+
         import random
 
         self.active_worker = random.choice(
@@ -222,7 +222,7 @@ class Workstation:
 
         self.jobs_completed_by_worker = 0
 
-        
+
         self.worker_job_limit = (
             self.worker_job_limit_sampler()
         )
@@ -241,9 +241,9 @@ class Workstation:
             "initial": initial,
         })
 
-       
-        # Emit worker change event
-       
+
+
+
 
         self.emit_event(
             event_type=EventType.WORKER_CHANGED,
@@ -260,9 +260,9 @@ class Workstation:
             },
         )
 
-   
-    # Event Emission
-   
+
+
+
 
     def emit_event(
         self,
@@ -285,10 +285,10 @@ class Workstation:
             metadata=metadata,
         )
 
-        # Store locally
+
         self.event_log.append(event)
 
-        # Send to Digital Twin
+
         if self.event_receiver is not None:
             self.event_receiver.receive(
                 event
@@ -296,12 +296,12 @@ class Workstation:
 
         print(event)
 
-    
-    # Worker Metadata
-    
+
+
+
 
     def get_worker_metadata(self):
-       
+
 
         if self.active_worker is None:
             return {}
@@ -314,30 +314,30 @@ class Workstation:
                 self.active_worker.name,
         }
 
-    
-    # Job Processing
-    
+
+
+
 
     def process_job(
         self,
         job,
     ):
-        
+
 
         with self.machine.request() as request, \
              self.operational_gate.request() as operational_request:
 
-        
+
 
             yield request
             yield operational_request
 
-            
+
             self.machine_state = "SETUP"
 
-          
-            # Worker assigned to this job
-          
+
+
+
 
             worker = self.active_worker
 
@@ -349,9 +349,9 @@ class Workstation:
                     worker.name,
             }
 
-            
-            # Setup
-           
+
+
+
 
             self.emit_event(
                 event_type=EventType.SETUP_STARTED,
@@ -366,10 +366,10 @@ class Workstation:
                 )
             )
 
-           
-            # Setup with possible machine failure
-         
-           
+
+
+
+
             if (
                 self.behaviour_engine
                 .should_fail()
@@ -434,7 +434,7 @@ class Workstation:
 
                 self.machine_state = "SETUP"
 
-                # Resume the remaining setup work.
+
                 yield self.env.timeout(
                     remaining_setup
                 )
@@ -450,9 +450,9 @@ class Workstation:
                 metadata=worker_metadata,
             )
 
-            
-            # Job Start
-            
+
+
+
 
             self.machine_state = "PROCESSING"
 
@@ -462,8 +462,8 @@ class Workstation:
                 metadata=worker_metadata,
             )
 
-            # Machine cycle
-            
+
+
 
             self.emit_event(
                 event_type=(
@@ -473,18 +473,18 @@ class Workstation:
                 metadata=worker_metadata,
             )
 
-           
-            # Machine processing time
-         
+
+
+
 
             machine_processing_time = (
                 self.behaviour_engine
                 .sample_processing_time()
             )
 
-          
-            # Worker-dependent contribution
-         
+
+
+
 
             worker_processing_time = (
                 self.behaviour_engine
@@ -493,18 +493,18 @@ class Workstation:
                 )
             )
 
-         
-            # Total processing time
-            
+
+
+
 
             total_processing_time = (
                 machine_processing_time
                 + worker_processing_time
             )
 
-            
-            # Hidden diagnostic state
-           
+
+
+
 
             hidden_state = (
                 self.behaviour_engine
@@ -536,18 +536,18 @@ class Workstation:
                 f"{total_processing_time:.2f} s"
             )
 
-            
-            # Failure Behaviour
-          
+
+
+
 
             if (
                 self.behaviour_engine
                 .should_fail()
             ):
 
-               
-                # Determine failure time
-               
+
+
+
 
                 failure_time = (
                     self.behaviour_engine
@@ -561,15 +561,15 @@ class Workstation:
                     - failure_time
                 )
 
-               
+
 
                 yield self.env.timeout(
                     failure_time
                 )
 
-            
-                # Failure detected
-               
+
+
+
 
                 self.machine_state = "FAULTED"
 
@@ -581,9 +581,9 @@ class Workstation:
                     metadata=worker_metadata,
                 )
 
-                
-                # Worker fault response
-                
+
+
+
 
                 response_time = (
                     self.behaviour_engine
@@ -596,9 +596,9 @@ class Workstation:
                     response_time
                 )
 
-                
-                # Repair starts
-               
+
+
+
 
                 self.emit_event(
                     event_type=(
@@ -608,9 +608,9 @@ class Workstation:
                     metadata=worker_metadata,
                 )
 
-              
-                # Actual repair
-               
+
+
+
 
                 repair_time = (
                     self.behaviour_engine
@@ -623,9 +623,9 @@ class Workstation:
                     repair_time
                 )
 
-               
-                # Repair completed
-               
+
+
+
 
                 self.emit_event(
                     event_type=(
@@ -637,9 +637,9 @@ class Workstation:
 
                 self.machine_state = "PROCESSING"
 
-                
-                # Resume remaining processing
-              
+
+
+
 
                 yield self.env.timeout(
                     remaining_processing
@@ -647,17 +647,17 @@ class Workstation:
 
             else:
 
-               
-                # Normal processing
-                
+
+
+
 
                 yield self.env.timeout(
                     total_processing_time
                 )
 
-            
-            # Machine cycle completed
-            
+
+
+
 
             self.emit_event(
                 event_type=(
@@ -667,9 +667,9 @@ class Workstation:
                 metadata=worker_metadata,
             )
 
-            
-            # Job completed
-           
+
+
+
 
             self.emit_event(
                 event_type=(
@@ -679,24 +679,24 @@ class Workstation:
                 metadata=worker_metadata,
             )
 
-        
+
             self.machine_state = "IDLE"
 
-           
-            # Update hidden machine behaviour
-            
+
+
+
 
             self.behaviour_engine.job_completed()
 
-         
-            # Update worker job counter
-            
+
+
+
 
             self.jobs_completed_by_worker += 1
 
-            
-            # Change worker when limit is reached
-            
+
+
+
 
             if (
                 self.jobs_completed_by_worker

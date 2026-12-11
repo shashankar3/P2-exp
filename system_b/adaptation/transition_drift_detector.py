@@ -40,16 +40,16 @@ class TransitionDriftDetector:
             epsilon
         )
 
-        # Current one-sided CUSUM statistic.
+
         self.cusum = 0.0
 
-        # Number of transitions observed by this detector.
+
         self.observation_count = 0
 
-        # Number of times the threshold has been crossed.
+
         self.alarm_count = 0
 
-        # Information from the most recent observation.
+
         self.last_probability: Optional[float] = None
         self.last_surprise: Optional[float] = None
 
@@ -93,24 +93,24 @@ class TransitionDriftDetector:
                 "probability must be between 0 and 1."
             )
 
-        # A zero-probability transition is maximally surprising.
-        
+
+
         safe_probability = max(
             probability,
             self.epsilon,
         )
 
-        
-        # Transition surprise
-       
+
+
+
 
         surprise = -math.log(
             safe_probability
         )
 
-       
-        # One-sided CUSUM
-        
+
+
+
 
         self.cusum = max(
             0.0,
@@ -134,9 +134,9 @@ class TransitionDriftDetector:
             next_state,
         )
 
-        
-        # Drift decision
-       
+
+
+
 
         self.last_alarm = (
             self.cusum >= self.threshold
@@ -147,9 +147,9 @@ class TransitionDriftDetector:
 
         return self.get_status()
 
-   
-    # Transition-oriented interface
-    
+
+
+
 
     def observe_transition(
         self,
@@ -164,12 +164,12 @@ class TransitionDriftDetector:
             next_state=next_state,
         )
 
-    
-    # Reset
-    
+
+
+
 
     def reset(self) -> None:
-       
+
 
         self.cusum = 0.0
 
@@ -181,9 +181,9 @@ class TransitionDriftDetector:
 
         self.last_alarm = False
 
-    
-    # Status
-    
+
+
+
 
     def is_drift_detected(
         self,
@@ -191,7 +191,7 @@ class TransitionDriftDetector:
 
         return self.last_alarm
 
-    
+
 
     def get_cusum(
         self,
@@ -199,12 +199,12 @@ class TransitionDriftDetector:
 
         return self.cusum
 
-   
+
 
     def get_status(
         self,
     ) -> Dict[str, Any]:
-       
+
 
         return {
             "cusum": self.cusum,
@@ -234,12 +234,12 @@ class TransitionDriftDetector:
             ),
         }
 
-   
+
 
     def get_parameters(
         self,
     ) -> Dict[str, float]:
-        
+
 
         return {
             "reference_value": (

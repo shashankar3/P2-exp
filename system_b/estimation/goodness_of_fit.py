@@ -4,16 +4,16 @@ from scipy import stats
 
 class GoodnessOfFit:
 
-  
-    # Single Dataset Evaluation
-    
+
+
+
 
     def evaluate(
         self,
         samples,
         fitted_distributions,
     ):
-        
+
 
         if samples is None:
 
@@ -52,9 +52,9 @@ class GoodnessOfFit:
             "inf"
         )
 
-        
-        # Evaluate Every Candidate Distribution
-        
+
+
+
 
         for (
             name,
@@ -74,9 +74,9 @@ class GoodnessOfFit:
 
                 continue
 
-            
-            # Invalid statistic
-            
+
+
+
 
             if not np.isfinite(
                 statistic
@@ -84,9 +84,9 @@ class GoodnessOfFit:
 
                 continue
 
-            
-            # Invalid p-value
-           
+
+
+
 
             if not np.isfinite(
                 p_value
@@ -94,9 +94,9 @@ class GoodnessOfFit:
 
                 p_value = 0.0
 
-           
-            # Select smallest KS statistic
-            
+
+
+
 
             if statistic < best_statistic:
 
@@ -117,9 +117,9 @@ class GoodnessOfFit:
 
         return best_result
 
-   
-    # Worker-Conditioned Evaluation
-  
+
+
+
 
     def evaluate_workers(
         self,

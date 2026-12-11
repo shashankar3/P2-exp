@@ -16,25 +16,66 @@ from system_b.adaptation.sliding_window import SlidingWindow
 
 class BehaviourEstimator:
 
-    
 
-    MIN_SAMPLES_FOR_FIT = 20
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     def __init__(
         self,
         window_size=20,
     ):
 
-      
-        # Behaviour Model
-     
+
+
+
 
         self.model = BehaviourModel()
 
-      
-        # Statistical Learning Modules
-       
+
+
+
 
         self.feature_extractor = FeatureExtractor()
 
@@ -44,34 +85,42 @@ class BehaviourEstimator:
 
         self.goodness_of_fit = GoodnessOfFit()
 
-       
-        # Sliding Window
-        
+
+
+        self.distribution_fit_diagnostics = {}
+
+
+
+
 
         self.sliding_window = SlidingWindow(
             window_size=window_size,
         )
 
-       
-        # Markov Chain
-        
+
+
+
 
         self.markov_chain = MarkovChain()
 
         self.previous_state = None
 
-        # Adaptation Statistics
-        
+
+
+
+
+
+
 
         self.adaptation_count = 0
 
-        # Stores the most recent adaptation request.
+
 
         self.last_adaptation = None
 
-      
-        # Worker-conditioned observations
-       
+
+
+
 
         self.worker_setup_times = {}
         self.worker_processing_times = {}
@@ -91,48 +140,66 @@ class BehaviourEstimator:
         self.current_worker_id = None
 
 
-    # Sliding Window Control
-    
+
+
+
 
     def enable_sliding_window(
         self,
         window_size=None,
     ):
 
+
+
+
+
+
         self.sliding_window.enable(
             window_size=window_size,
         )
 
-   
+
 
     def disable_sliding_window(
         self,
     ):
-        
+
+
+
 
         self.sliding_window.disable()
 
-    
-    # Sample Selection
-    
+
+
+
 
     def __get_learning_samples(
         self,
         samples,
     ):
 
+
+
+
+
         return self.sliding_window.select(
             samples
         )
 
-  
-    # Worker Observation Helpers
-    
+
+
+
 
     @staticmethod
     def __event_worker_id(
         event,
     ):
+
+
+
+
+
+
 
         metadata = getattr(
             event,
@@ -162,13 +229,15 @@ class BehaviourEstimator:
 
         return None
 
-  
+
 
     def __get_worker_model(
         self,
         worker_id,
     ):
-       
+
+
+
 
         if worker_id is None:
 
@@ -188,7 +257,7 @@ class BehaviourEstimator:
             worker_id
         ]
 
-    
+
 
     @staticmethod
     def __append_worker_sample(
@@ -196,6 +265,9 @@ class BehaviourEstimator:
         worker_id,
         value,
     ):
+
+
+
 
         if worker_id is None:
 
@@ -224,12 +296,15 @@ class BehaviourEstimator:
 
         collection[worker_id].append(value)
 
-    
+
 
     @staticmethod
     def __calculate_std(
         samples,
     ):
+
+
+
 
         if len(samples) <= 1:
 
@@ -250,12 +325,22 @@ class BehaviourEstimator:
 
         return variance ** 0.5
 
-    
+
 
     def __observe_worker_context(
         self,
         event,
     ):
+
+
+
+
+
+
+
+
+
+
 
         event_type = getattr(
             event,
@@ -277,9 +362,9 @@ class BehaviourEstimator:
             event
         )
 
-       
-        # Worker change
-        
+
+
+
 
         if event_type_name == "WORKER_CHANGED":
 
@@ -290,6 +375,8 @@ class BehaviourEstimator:
             return
 
 
+
+
         if worker_id is None:
 
             worker_id = self.current_worker_id
@@ -298,9 +385,9 @@ class BehaviourEstimator:
 
             self.current_worker_id = worker_id
 
-        
-        # Setup
-        
+
+
+
 
         if event_type_name in (
             "SETUP_STARTED",
@@ -342,9 +429,9 @@ class BehaviourEstimator:
 
             return
 
-       
-        # Processing
-       
+
+
+
 
         if event_type_name == "JOB_START":
 
@@ -387,9 +474,9 @@ class BehaviourEstimator:
 
             return
 
-     
-        # Failure response
-        
+
+
+
 
         if event_type_name in (
             "FAILURE_DETECTED",
@@ -438,9 +525,9 @@ class BehaviourEstimator:
 
             return
 
-        
-        # Repair
-        
+
+
+
 
         if event_type_name == "REPAIR_COMPLETED":
 
@@ -460,13 +547,21 @@ class BehaviourEstimator:
             self.worker_repair_start = None
             self.worker_repair_worker = None
 
-    
-    # Worker Behaviour Estimation
-   
+
+
+
 
     def __learn_worker_behaviour(
         self,
     ):
+
+
+
+
+
+
+
+
 
         worker_ids = set()
 
@@ -492,9 +587,9 @@ class BehaviourEstimator:
                 worker_id
             )
 
-           
-            # Setup
-            
+
+
+
 
             all_samples = self.worker_setup_times.get(
                 worker_id,
@@ -521,7 +616,8 @@ class BehaviourEstimator:
                 )
 
                 best_fit = self.__fit_distribution(
-                    samples
+                    samples,
+                    fit_key=f"worker_setup:{worker_id}",
                 )
 
                 if best_fit is not None:
@@ -542,9 +638,9 @@ class BehaviourEstimator:
                         best_fit["p_value"]
                     )
 
-          
-            # Processing
-            
+
+
+
 
             all_samples = self.worker_processing_times.get(
                 worker_id,
@@ -571,7 +667,8 @@ class BehaviourEstimator:
                 )
 
                 best_fit = self.__fit_distribution(
-                    samples
+                    samples,
+                    fit_key=f"worker_processing:{worker_id}",
                 )
 
                 if best_fit is not None:
@@ -592,9 +689,9 @@ class BehaviourEstimator:
                         best_fit["p_value"]
                     )
 
-           
-            # Fault response
-           
+
+
+
 
             all_samples = self.worker_fault_response_times.get(
                 worker_id,
@@ -621,7 +718,8 @@ class BehaviourEstimator:
                 )
 
                 best_fit = self.__fit_distribution(
-                    samples
+                    samples,
+                    fit_key=f"worker_fault_response:{worker_id}",
                 )
 
                 if best_fit is not None:
@@ -642,9 +740,9 @@ class BehaviourEstimator:
                         best_fit["p_value"]
                     )
 
-            
-            # Repair
-           
+
+
+
 
             all_samples = self.worker_repair_times.get(
                 worker_id,
@@ -671,7 +769,8 @@ class BehaviourEstimator:
                 )
 
                 best_fit = self.__fit_distribution(
-                    samples
+                    samples,
+                    fit_key=f"worker_repair:{worker_id}",
                 )
 
                 if best_fit is not None:
@@ -692,15 +791,24 @@ class BehaviourEstimator:
                         best_fit["p_value"]
                     )
 
-  
-    # Observe Event Stream
-   
+
+
+
 
     def observe(
         self,
         event,
     ):
-       
+
+
+
+
+
+
+
+
+
+
 
         self.__observe_worker_context(
             event
@@ -710,21 +818,32 @@ class BehaviourEstimator:
             event
         )
 
-      
-        # Incoming job behaviour
-      
+
+
+
+
+
+
+        self.worker_setup_times = self.feature_extractor.worker_setup_times
+        self.worker_processing_times = self.feature_extractor.worker_processing_times
+        self.worker_fault_response_times = self.feature_extractor.worker_fault_response_times
+        self.worker_repair_times = self.feature_extractor.worker_repair_times
+
+
+
+
 
         self.__learn_interarrival()
 
-        
-        # Setup behaviour
-      
+
+
+
 
         self.__learn_setup()
 
-       
-        # Existing behavioural components
-       
+
+
+
 
         self.__learn_idle()
 
@@ -738,46 +857,114 @@ class BehaviourEstimator:
 
         self.__learn_worker_behaviour()
 
-    
-    # Generic Distribution Learning
-   
+
+
+
 
     def __fit_distribution(
         self,
         samples,
+        fit_key="unspecified",
     ):
-        
 
-        if len(samples) < self.MIN_SAMPLES_FOR_FIT:
 
+
+
+
+
+
+
+
+
+
+
+
+
+        diagnostic = {
+            "fit_key": str(fit_key),
+            "sample_count": 0 if samples is None else len(samples),
+            "status": "not_attempted",
+            "candidate_count": 0,
+            "selected_distribution": None,
+            "reason": None,
+        }
+
+        try:
+            if samples is None:
+                diagnostic["status"] = "unavailable"
+                diagnostic["reason"] = "samples_are_none"
+                self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
+                return None
+
+            estimates = self.parameter_estimator.estimate(samples)
+
+            if not estimates:
+                diagnostic["status"] = "unavailable"
+                if len(samples) < 2:
+                    diagnostic["reason"] = "fewer_than_two_valid_observations"
+                else:
+                    diagnostic["reason"] = (
+                        "no_parameter_estimates; data may have zero "
+                        "variance or contain insufficient valid values"
+                    )
+                self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
+                return None
+
+            fitted = self.distribution_fitter.fit(estimates)
+            diagnostic["candidate_count"] = len(fitted)
+
+            if not fitted:
+                diagnostic["status"] = "unavailable"
+                diagnostic["reason"] = "no_candidate_distribution_fitted"
+                self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
+                return None
+
+            best_fit = self.goodness_of_fit.evaluate(samples, fitted)
+
+            if best_fit is None:
+                diagnostic["status"] = "unavailable"
+                diagnostic["reason"] = (
+                    "goodness_of_fit_could_not_select_a_distribution"
+                )
+                self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
+                return None
+
+            diagnostic["status"] = "fitted"
+            diagnostic["selected_distribution"] = best_fit.get("distribution")
+            self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
+            return best_fit
+
+        except Exception as exc:
+            diagnostic["status"] = "error"
+            diagnostic["reason"] = f"{type(exc).__name__}: {exc}"
+            self.distribution_fit_diagnostics[str(fit_key)] = diagnostic
             return None
 
-        estimates = (
-            self.parameter_estimator.estimate(
-                samples
-            )
-        )
 
-        fitted = (
-            self.distribution_fitter.fit(
-                estimates
-            )
-        )
 
-        return (
-            self.goodness_of_fit.evaluate(
-                samples,
-                fitted,
-            )
-        )
 
-  
-    # Incoming Job / Inter-Arrival Behaviour
-   
 
     def __learn_interarrival(
         self,
     ):
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         all_samples = (
             self.feature_extractor.interarrival_times
@@ -797,17 +984,17 @@ class BehaviourEstimator:
 
             return
 
-      
-        # Mean inter-arrival time
-       
+
+
+
 
         self.model.mean_interarrival_time = (
             sum(samples) / len(samples)
         )
 
-     
-        # Standard deviation
-        
+
+
+
 
         if len(samples) > 1:
 
@@ -831,20 +1018,30 @@ class BehaviourEstimator:
 
             self.model.interarrival_std = 0.0
 
-        
-        # Total observed arrivals
+
+
+
+
+
+
+
+
+
+
+
 
         self.model.observed_arrivals = (
             len(all_samples) + 1
         )
 
-       
-        # Distribution fitting
-        
+
+
+
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="interarrival",
             )
         )
 
@@ -854,13 +1051,32 @@ class BehaviourEstimator:
                 best_fit
             )
 
-   
-    # Setup Behaviour
-  
+
+
+
 
     def __learn_setup(
         self,
     ):
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         all_samples = (
             self.feature_extractor.setup_times
@@ -880,17 +1096,17 @@ class BehaviourEstimator:
 
             return
 
-       
-        # Mean setup time
-      
+
+
+
 
         self.model.mean_setup_time = (
             sum(samples) / len(samples)
         )
 
-        
-        # Standard deviation
-        
+
+
+
 
         if len(samples) > 1:
 
@@ -914,21 +1130,22 @@ class BehaviourEstimator:
 
             self.model.setup_std = 0.0
 
-      
-        # Total observed setup operations
-       
+
+
+
 
         self.model.observed_setups = (
             len(all_samples)
         )
 
-      
-        # Distribution fitting
-      
+
+
+
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="setup",
             )
         )
 
@@ -938,9 +1155,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-    
-    # Idle Behaviour
-    
+
+
+
 
     def __learn_idle(
         self,
@@ -968,9 +1185,9 @@ class BehaviourEstimator:
             sum(samples) / len(samples)
         )
 
-        
-        # Standard deviation
-       
+
+
+
 
         if len(samples) > 1:
 
@@ -996,7 +1213,8 @@ class BehaviourEstimator:
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="idle",
             )
         )
 
@@ -1006,9 +1224,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-   
-    # Processing Behaviour
-    
+
+
+
 
     def __learn_processing(
         self,
@@ -1036,9 +1254,9 @@ class BehaviourEstimator:
             sum(samples) / len(samples)
         )
 
-       
-        # Standard deviation
-     
+
+
+
 
         if len(samples) > 1:
 
@@ -1063,13 +1281,19 @@ class BehaviourEstimator:
             self.model.processing_std = 0.0
 
 
+
+
+
+
+
         self.model.observed_jobs = len(
             all_samples
         )
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="processing",
             )
         )
 
@@ -1079,9 +1303,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-   
-    # Queue Waiting Behaviour
-   
+
+
+
 
     def __learn_waiting(
         self,
@@ -1109,9 +1333,9 @@ class BehaviourEstimator:
             sum(samples) / len(samples)
         )
 
-        
-        # Standard deviation
-        
+
+
+
 
         if len(samples) > 1:
 
@@ -1137,7 +1361,8 @@ class BehaviourEstimator:
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="waiting",
             )
         )
 
@@ -1147,9 +1372,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-  
-    # Fault Response Behaviour
-   
+
+
+
 
     def __learn_fault_response(
         self,
@@ -1177,9 +1402,9 @@ class BehaviourEstimator:
             sum(samples) / len(samples)
         )
 
-        
-        # Standard deviation
-       
+
+
+
 
         if len(samples) > 1:
 
@@ -1205,7 +1430,8 @@ class BehaviourEstimator:
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="fault_response",
             )
         )
 
@@ -1215,9 +1441,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-   
-    # Repair Behaviour
-   
+
+
+
 
     def __learn_repair(
         self,
@@ -1245,9 +1471,9 @@ class BehaviourEstimator:
             sum(samples) / len(samples)
         )
 
-        
-        # Standard deviation
-       
+
+
+
 
         if len(samples) > 1:
 
@@ -1273,7 +1499,8 @@ class BehaviourEstimator:
 
         best_fit = (
             self.__fit_distribution(
-                samples
+                samples,
+                fit_key="repair",
             )
         )
 
@@ -1283,9 +1510,9 @@ class BehaviourEstimator:
                 best_fit
             )
 
-   
-    # CUSUM-Triggered Behavioural Adaptation
-   
+
+
+
 
     def adapt_to_drift(
         self,
@@ -1294,9 +1521,56 @@ class BehaviourEstimator:
         evidence=None,
     ):
 
-      
-        # Normalize State Names
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if hasattr(
             current_state,
@@ -1329,9 +1603,9 @@ class BehaviourEstimator:
             next_state,
         )
 
-       
-        # Preserve Evidence for Diagnostics
-        
+
+
+
 
         if evidence is None:
 
@@ -1344,9 +1618,9 @@ class BehaviourEstimator:
                 for error in evidence
             ]
 
-       
-        # Record Adaptation Request
-       
+
+
+
 
         self.last_adaptation = {
             "transition": transition,
@@ -1366,14 +1640,36 @@ class BehaviourEstimator:
             ),
         }
 
-        # Transition-Specific Re-estimation
-       
+
+
+
+
+
+
+
+
+
+
+
 
         adapted = False
 
-       
-        # JOB_ARRIVAL to JOB_START
-       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if transition == (
             "JOB_ARRIVAL",
@@ -1394,9 +1690,13 @@ class BehaviourEstimator:
                 after != before
             )
 
-     
-        # PROCESSING to IDLE
-       
+
+
+
+
+
+
+
 
         elif transition == (
             "PROCESSING",
@@ -1417,9 +1717,23 @@ class BehaviourEstimator:
                 after != before
             )
 
-        
-        # PROCESSING to FAULTED
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         elif transition == (
             "PROCESSING",
@@ -1428,9 +1742,14 @@ class BehaviourEstimator:
 
             return False
 
-       
-        # FAULTED to REPAIR
-     
+
+
+
+
+
+
+
+
 
         elif transition == (
             "FAULTED",
@@ -1451,9 +1770,15 @@ class BehaviourEstimator:
                 after != before
             )
 
-        
-        # REPAIR to PROCESSING
-      
+
+
+
+
+
+
+
+
+
 
         elif transition == (
             "REPAIR",
@@ -1474,9 +1799,13 @@ class BehaviourEstimator:
                 after != before
             )
 
-       
-        # SETUP_STARTED to SETUP_COMPLETED
-        
+
+
+
+
+
+
+
 
         elif transition == (
             "SETUP_STARTED",
@@ -1497,16 +1826,26 @@ class BehaviourEstimator:
                 after != before
             )
 
-        
-        # Unsupported Transition
-       
+
+
+
 
         else:
 
             return False
 
-       
-        # Count Successful Adaptation
+
+
+
+
+
+
+
+
+
+
+
+
 
         self.adaptation_count += 1
 
@@ -1520,13 +1859,23 @@ class BehaviourEstimator:
 
         return True
 
-    # Learning Markov State Transitions
-    
+
+
+
 
     def observe_state_transition(
         self,
         current_state,
     ):
+
+
+
+
+
+
+
+
+
 
 
         if self.previous_state is None:
@@ -1553,14 +1902,19 @@ class BehaviourEstimator:
             current_state
         )
 
-   
-    # Public Accessors
-    
+
+
+
 
     def get_worker_behaviour_report(
         self,
     ) -> Dict[Any, Dict[str, Any]]:
-        
+
+
+
+
+
+
         report: Dict[Any, Dict[str, Any]] = {}
 
         worker_ids = set(
@@ -1648,7 +2002,10 @@ class BehaviourEstimator:
     def get_worker_characteristic_summary(
         self,
     ) -> Dict[Any, Dict[str, Any]]:
-       
+
+
+
+
         report = self.get_worker_behaviour_report()
 
         return {
@@ -1687,12 +2044,18 @@ class BehaviourEstimator:
 
         return self.model
 
-    # =====================================================
+
 
     def get_worker_behaviour(
         self,
         worker_id=None,
     ):
+
+
+
+
+
+
 
         if worker_id is None:
 
@@ -1705,13 +2068,16 @@ class BehaviourEstimator:
         )
 
 
+
+
+
     def get_markov_chain(
         self,
     ):
 
         return self.markov_chain
 
-    # =====================================================
+
 
     def get_window_size(
         self,
@@ -1722,7 +2088,7 @@ class BehaviourEstimator:
             .get_window_size()
         )
 
-    # =====================================================
+
 
     def is_sliding_window_enabled(
         self,
@@ -1733,22 +2099,29 @@ class BehaviourEstimator:
             .is_enabled()
         )
 
-   
-    # Adaptation Statistics
-   
+
+
+
 
     def get_adaptation_count(
         self,
     ):
-        
+
+
+
+
 
         return self.adaptation_count
 
-    # =====================================================
+
 
     def get_last_adaptation(
         self,
     ):
+
+
+
+
 
         if self.last_adaptation is None:
 

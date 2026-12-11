@@ -3,7 +3,7 @@ from enum import Enum
 
 class EventType(Enum):
 
-    # Production Events
+
 
 
     JOB_ARRIVAL = "JOB_ARRIVAL"
@@ -20,15 +20,15 @@ class EventType(Enum):
 
     JOB_COMPLETED = "JOB_COMPLETED"
 
-   
-    # Worker Events
-   
+
+
+
 
     WORKER_CHANGED = "WORKER_CHANGED"
 
-   
-    # Failure & Repair Events
-    
+
+
+
 
     FAILURE_DETECTED = "FAILURE_DETECTED"
 

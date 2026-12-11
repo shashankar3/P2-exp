@@ -2,23 +2,23 @@ class PredictionValidator:
 
     def __init__(self):
 
-       
+
 
         self.predictions = []
 
-       
+
 
         self.actual_events = []
 
-   
-    # Prediction Recording
-    
+
+
+
 
     def store_predictions(
         self,
         predictions,
     ):
-       
+
 
         if predictions is None:
 
@@ -30,69 +30,69 @@ class PredictionValidator:
             predictions
         )
 
-    
-    # Actual Event Recording
-    
+
+
+
 
     def record_event(
         self,
         event,
     ):
-    
+
 
         self.actual_events.append(
             event
         )
 
-   
+
 
     def _event_to_state(
         self,
         event,
     ):
-        
+
 
         event_name = (
             event.event_type.name
         )
 
-        
+
 
         if event_name == "SETUP_STARTED":
 
             return "SETUP"
 
-        
+
 
         if event_name == "JOB_START":
 
             return "PROCESSING"
 
-     
+
 
         if event_name == "JOB_COMPLETED":
 
             return "IDLE"
 
-       
+
 
         if event_name == "FAILURE_DETECTED":
 
             return "FAULTED"
 
-        
+
 
         if event_name == "REPAIR_STARTED":
 
             return "REPAIR"
 
-        
+
 
         if event_name == "REPAIR_COMPLETED":
 
             return None
 
-       
+
 
         return None
 
@@ -100,7 +100,7 @@ class PredictionValidator:
     def build_actual_trajectory(
         self,
     ):
-        
+
 
         trajectory = []
 
@@ -174,12 +174,12 @@ class PredictionValidator:
 
         return trajectory
 
-   
+
 
     def build_actual_arrivals(
         self,
     ):
-        
+
 
         arrivals = []
 
@@ -275,7 +275,7 @@ class PredictionValidator:
 
         return interarrivals
 
-  
+
 
     def build_actual_setup_trajectory(
         self,
@@ -418,9 +418,9 @@ class PredictionValidator:
 
         return None
 
-   
-    # Prediction Evaluation
-    
+
+
+
 
     def evaluate(
         self,
@@ -430,7 +430,7 @@ class PredictionValidator:
             self.build_actual_trajectory()
         )
 
-        
+
 
         comparison_count = min(
             len(self.predictions),
@@ -443,7 +443,7 @@ class PredictionValidator:
 
         absolute_time_errors = []
 
-       
+
 
         for index in range(
             comparison_count
@@ -481,7 +481,7 @@ class PredictionValidator:
                 ]
             )
 
-            
+
 
             state_correct = (
                 predicted_state
@@ -492,7 +492,7 @@ class PredictionValidator:
 
                 correct_states += 1
 
-          
+
 
             time_error = (
                 actual_time
@@ -512,7 +512,7 @@ class PredictionValidator:
                 state_correct
             )
 
-          
+
 
             comparisons.append(
                 {
@@ -545,7 +545,7 @@ class PredictionValidator:
                 }
             )
 
-        
+
 
         if comparison_count > 0:
 
@@ -559,7 +559,7 @@ class PredictionValidator:
 
             state_accuracy = 0.0
 
-       
+
 
         if absolute_time_errors:
 
@@ -577,7 +577,7 @@ class PredictionValidator:
 
             mean_absolute_time_error = 0.0
 
-       
+
 
         if comparison_count > 0:
 
@@ -597,7 +597,7 @@ class PredictionValidator:
 
             mean_timing_error = 0.0
 
-        
+
 
         drift_eligible_comparisons = [
             comparison
@@ -607,7 +607,7 @@ class PredictionValidator:
             ]
         ]
 
-        
+
 
         interarrival_results = (
             self.evaluate_interarrival_predictions()
@@ -617,7 +617,7 @@ class PredictionValidator:
             self.evaluate_setup_predictions()
         )
 
-       
+
 
         timing_errors = [
             comparison["time_error"]
@@ -689,7 +689,7 @@ class PredictionValidator:
             timing_accuracy_5s = 0.0
             median_absolute_time_error = 0.0
 
-      
+
 
         transition_metrics = {}
 
@@ -748,7 +748,7 @@ class PredictionValidator:
             )
             del entry["timing_errors"]
 
-        
+
 
         return {
             "predicted_transitions":
@@ -830,7 +830,7 @@ class PredictionValidator:
                 setup_results,
         }
 
-    
+
 
     def evaluate_interarrival_predictions(
         self,
@@ -1206,7 +1206,7 @@ class PredictionValidator:
     def print_summary(
         self,
     ):
-        
+
 
         results = (
             self.evaluate()
@@ -1274,7 +1274,7 @@ class PredictionValidator:
             f"{results['drift_eligible_transitions']}"
         )
 
-       
+
         print(
             f"Timing RMSE           : "
             f"{results['timing_rmse']:.2f} s"
@@ -1448,7 +1448,7 @@ class PredictionValidator:
             )
             print()
 
-      
+
 
         print("\n")
 

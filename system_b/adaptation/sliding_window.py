@@ -1,10 +1,10 @@
 class SlidingWindow:
-    
+
     def __init__(
         self,
         window_size=20,
     ):
-        
+
 
         if window_size <= 0:
 
@@ -16,21 +16,21 @@ class SlidingWindow:
             window_size
         )
 
-       
-        # Window Mode
-       
+
+
+
 
         self.enabled = False
 
-    
-    # Window Control
-   
+
+
+
 
     def enable(
         self,
         window_size=None,
     ):
-        
+
 
         if window_size is not None:
 
@@ -46,29 +46,29 @@ class SlidingWindow:
 
         self.enabled = True
 
-    
+
 
     def disable(
         self,
     ):
-       
+
 
         self.enabled = False
 
-    
+
 
     def select(
         self,
         samples,
     ):
 
-        
+
 
         if samples is None:
 
             return []
 
-        
+
 
         if not self.enabled:
 
@@ -83,15 +83,15 @@ class SlidingWindow:
                     samples
                 )
 
-        
-        # Sliding-Window Mode
-        
+
+
+
 
         return samples[
             -self.window_size:
         ]
 
-   
+
 
     def select_recent(
         self,
@@ -123,7 +123,7 @@ class SlidingWindow:
             -window_size:
         ]
 
-   
+
 
     def get_sample_count(
         self,
@@ -145,8 +145,8 @@ class SlidingWindow:
             self.window_size,
         )
 
-   
-    
+
+
 
     def get_selection_info(
         self,
@@ -177,21 +177,21 @@ class SlidingWindow:
             ),
         }
 
-   
+
 
     def get_window_size(
         self,
     ):
-        
+
 
         return self.window_size
 
-   
+
 
     def is_enabled(
         self,
     ):
-        
+
 
         return self.enabled
 
@@ -200,7 +200,7 @@ class SlidingWindow:
         self,
         window_size,
     ):
-        
+
 
         if window_size <= 0:
 
@@ -216,7 +216,7 @@ class SlidingWindow:
     def __repr__(
         self,
     ):
-        
+
 
         return (
             "SlidingWindow("

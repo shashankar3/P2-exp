@@ -79,8 +79,8 @@ def main():
         event_receiver=digital_twin,
     )
 
-   
-    # Job Generator - SYSTEM A
+
+
 
     job_generator = JobGenerator(
         env=env,
@@ -92,13 +92,13 @@ def main():
         max_interarrival_time=24.0,
     )
 
- 
+
 
     env.process(
         job_generator.generate_jobs()
     )
 
-   
+
 
     TRAINING_TIME = 1000
 
@@ -106,9 +106,9 @@ def main():
 
     WINDOW_SIZE = 20
 
-   
-    # TRAINING PHASE
-    
+
+
+
 
     print()
     print("=" * 70)
@@ -145,19 +145,19 @@ def main():
 
     print()
 
-    
+
 
     digital_twin.start_training()
 
-   
+
 
     env.run(
         until=TRAINING_TIME
     )
 
-    
-    # TRAINING SUMMARY
-   
+
+
+
 
     print()
     print("=" * 70)
@@ -222,9 +222,9 @@ def main():
         f"{behaviour.mean_repair_time:.2f} s"
     )
 
-    
-    # LEARNED MARKOV MODEL
-    
+
+
+
 
     print()
     print("=" * 70)
@@ -306,8 +306,8 @@ def main():
                     f"(count={outgoing[next_state]})"
                 )
 
-    # START SLIDING-WINDOW ADAPTIVE VALIDATION
-   
+
+
 
     print()
     print("=" * 70)
@@ -395,9 +395,9 @@ def main():
                 f"{initial_prediction['setup_time']:.2f} s"
             )
 
-   
-    # ADAPTIVE VALIDATION PHASE
-    
+
+
+
 
     print()
     print("=" * 70)
@@ -467,9 +467,9 @@ def main():
         f"{digital_twin.is_adaptation_enabled()}"
     )
 
-    
-    # FINAL BEHAVIOUR MODEL
-   
+
+
+
 
     print()
     print("=" * 70)
@@ -525,9 +525,9 @@ def main():
         f"{behaviour.mean_repair_time:.2f} s"
     )
 
-    
-    # WORKER ESTIMATION
-    
+
+
+
 
     if hasattr(
         behaviour,
@@ -600,9 +600,9 @@ def main():
                     f"{worker_model.mean_repair_time:.2f} s"
                 )
 
-   
-    # ROLLING PREDICTION RESULTS
-    
+
+
+
 
     online_evaluator = (
         digital_twin
@@ -621,9 +621,9 @@ def main():
     print("THESIS RESEARCH RESULTS - SYSTEM B")
     print("=" * 70)
 
-    
-    # 1. OVERALL PREDICTION PERFORMANCE
-   
+
+
+
 
     print()
     print("OVERALL PREDICTION PERFORMANCE")
@@ -674,9 +674,9 @@ def main():
         f"{prediction_metrics.get('median_absolute_timing_error', 0.0):.2f} s"
     )
 
-   
-    # 2. PER-TRANSITION PERFORMANCE
-    
+
+
+
 
     print()
     print("PER-TRANSITION PERFORMANCE")
@@ -718,9 +718,9 @@ def main():
                 f"{metric.get('mean_timing_error', 0.0):+.2f} s"
             )
 
-    
-    # 3. WORKER CHARACTERISTIC RECOVERY
-    
+
+
+
 
     print()
     print("WORKER CHARACTERISTIC RECOVERY")
@@ -737,9 +737,9 @@ def main():
         {},
     )
 
-    
-    # System A realized worker-conditioned processing means
-    
+
+
+
     system_a_worker_processing_samples = {}
 
     processing_starts = {}
@@ -947,9 +947,9 @@ def main():
                 f"{mae:.3f} s"
             )
 
-    
-    # TRANSITION DRIFT DETECTION
-    
+
+
+
 
     adaptation_manager = (
         digital_twin.get_adaptation_manager()
@@ -958,7 +958,7 @@ def main():
     transition_drift_summary = (
         adaptation_manager.get_transition_drift_summary()
     )
-   
+
     detected_transition_drifts = int(
         transition_drift_summary.get(
             "detected_drifts",
@@ -1039,9 +1039,9 @@ def main():
     else:
         print("No transition-surprise history available.")
 
-   
-    # 5. TIMING CUSUM DRIFT REPORT
-    
+
+
+
 
     timing_transition_summary = (
         adaptation_manager.get_transition_summary()
@@ -1067,7 +1067,7 @@ def main():
             break
 
     if timing_k is None or timing_h is None:
-        
+
         for summary in timing_transition_summary.values():
             detector = adaptation_manager.get_drift_detector(
                 summary.get("cusum", {}).get("transition", (None, None))[0],
@@ -1105,7 +1105,7 @@ def main():
         timing_total_drifts += detected_drifts
         timing_total_updates += model_updates
 
-        
+
         print(
             f"{state_name(transition[0])} -> "
             f"{state_name(transition[1])}"
@@ -1145,8 +1145,8 @@ def main():
         f"Total Model Updates         : {timing_total_updates}"
     )
 
-    # 6. BEHAVIOURAL-CHANNEL CUSUM REPORT
-  
+
+
 
     behaviour_cusum_summary = (
         adaptation_manager.get_behaviour_summary()
@@ -1188,9 +1188,9 @@ def main():
         )
         print()
 
-    
-    # 7.  PARALLEL ADAPTATION BENCHMARK
-    
+
+
+
 
     transition_adaptation_summary = (
         adaptation_manager.get_transition_adaptation_summary()
@@ -1244,9 +1244,9 @@ def main():
         f"{transition_adaptation_summary.get('adaptation_count', 0)}"
     )
 
-   
-    # 6. ADAPTATION EFFECT
-    
+
+
+
 
     print()
     print("ADAPTATION EFFECT ON PREDICTION ERROR")
@@ -1281,7 +1281,7 @@ def main():
         else None
     )
 
-    
+
     adaptation_prediction_boundary = None
 
     if adaptation_history:
@@ -1328,7 +1328,7 @@ def main():
                 <= adaptation_prediction_boundary
             )
         else:
-            
+
             is_before = True
 
         if is_before:
@@ -1443,9 +1443,9 @@ def main():
             f"{percentage(rmse_improvement)}"
         )
 
-   
-    # 7. SIM2REAL FIDELITY SUMMARY
-    
+
+
+
 
     print()
     print("SIM2REAL FIDELITY SUMMARY")
@@ -1495,8 +1495,8 @@ def main():
         f"{percentage(bayesian.get('state_accuracy', 0.0))}"
     )
 
-   
-    # END RESEARCH RESULTS REPORT
+
+
 
     print()
     print("=" * 70)
@@ -1593,9 +1593,9 @@ def main():
             f"{model_updates}"
         )
 
-    
-    # ADAPTATION TOTALS
-   
+
+
+
 
     print()
     print("=" * 70)
@@ -1617,7 +1617,7 @@ def main():
         f"{total_model_updates}"
     )
 
-    # FINAL SYSTEM A EVENT SUMMARY
+
 
     print()
     print("=" * 70)
@@ -1687,8 +1687,8 @@ def main():
 
     print()
 
-    # Worker Changes
-   
+
+
 
     print("WORKER CHANGES")
     print("-" * 70)

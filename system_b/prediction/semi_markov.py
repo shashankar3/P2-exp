@@ -3,239 +3,108 @@ import math
 
 class SemiMarkov:
 
-    
-    # Generic Duration Sampler
-    
 
-    def __sample_duration(
-        self,
-        distribution,
-        mean_time,
-    ):
 
-        
-        # Validate learned mean
-        
+
+
+    def __sample_duration_with_metadata(self, distribution, mean_time):
 
         valid_mean = None
-
         if mean_time is not None:
-
             try:
-
-                mean_time = float(
-                    mean_time
-                )
-
-                if (
-                    math.isfinite(mean_time)
-                    and mean_time >= 0.0
-                ):
-
-                    valid_mean = mean_time
-
-            except (
-                TypeError,
-                ValueError,
-                FloatingPointError,
-            ):
-
+                candidate = float(mean_time)
+                if math.isfinite(candidate) and candidate >= 0.0:
+                    valid_mean = candidate
+            except (TypeError, ValueError, OverflowError):
                 valid_mean = None
 
-        
-        # Near-Zero Duration
-        
+        if valid_mean is not None and valid_mean <= 1e-6:
+            return valid_mean, "near_zero_mean", "mean"
 
-        ZERO_TIME_THRESHOLD = 1e-6
+        distribution_object = None
+        if isinstance(distribution, dict):
+            distribution_object = distribution.get("distribution_object")
+        else:
+            distribution_object = distribution
 
-        if (
-            valid_mean is not None
-            and valid_mean <= ZERO_TIME_THRESHOLD
-        ):
-
-            return valid_mean
-
-       
-        # Sample from learned distribution.
-      
-
-        if distribution is not None:
-
-            try:
-
-                distribution_object = (
-                    distribution.get(
-                        "distribution_object"
-                    )
-                )
-
-                if distribution_object is not None:
-
-                    sampled_time = float(
-                        distribution_object.rvs()
-                    )
-
-                   
-                    # Validate sampled value
-                   
-
-                    if (
-                        math.isfinite(
-                            sampled_time
-                        )
-                        and sampled_time >= 0.0
-                    ):
-
-                       
-
-                        if (
-                            valid_mean is not None
-                            and valid_mean > 0.0
-                        ):
-
-                            MAX_MEAN_MULTIPLIER = 10.0
-
-                            maximum_reasonable_time = (
-                                valid_mean
-                                * MAX_MEAN_MULTIPLIER
-                            )
-
-                            if (
-                                sampled_time
-                                <= maximum_reasonable_time
-                            ):
-
-                                return sampled_time
-
-                        else:
-
-                            return sampled_time
-
-            except (
-                AttributeError,
-                ValueError,
-                TypeError,
-                KeyError,
-                FloatingPointError,
-            ):
-
-                pass
-
-       
-        
-        # Use learned mean duration.
-        
+        distribution_failure = None
+        if distribution_object is not None:
+            sampler = getattr(distribution_object, "rvs", None)
+            if callable(sampler):
+                try:
+                    sampled = float(sampler())
+                    if math.isfinite(sampled) and sampled >= 0.0:
+                        if valid_mean is None or valid_mean <= 0.0 or sampled <= valid_mean * 10.0:
+                            return sampled, None, "distribution"
+                        distribution_failure = "sample_exceeded_10x_mean_guard"
+                    else:
+                        distribution_failure = "sample_was_nonfinite_or_negative"
+                except Exception as exc:
+                    distribution_failure = f"distribution_sampling_error:{type(exc).__name__}"
+            else:
+                distribution_failure = "distribution_has_no_rvs_method"
+        else:
+            distribution_failure = "distribution_unavailable"
 
         if valid_mean is not None:
+            return valid_mean, distribution_failure, "mean_fallback"
 
-            return valid_mean
+        return None, distribution_failure or "no_valid_distribution_or_mean", "unavailable"
 
-       
-        # No valid knowledge available
-        
+    def __sample_duration(self, distribution, mean_time):
 
-        return None
-
-    
-    # Machine-State Holding Time
-    
-
-    def sample_holding_time(
-        self,
-        current_state,
-        behaviour_model,
-    ):
-
-        distribution = None
-
-        mean_time = None
-
-       
-        # IDLE
-       
-
-        if current_state.name == "IDLE":
-
-            distribution = (
-                behaviour_model.idle_distribution
-            )
-
-            mean_time = (
-                behaviour_model.mean_idle_time
-            )
-
-       
-        # SETUP
-       
-
-        elif current_state.name == "SETUP":
-
-            distribution = (
-                behaviour_model.setup_distribution
-            )
-
-            mean_time = (
-                behaviour_model.mean_setup_time
-            )
-
-        
-        # PROCESSING
-        
-
-        elif current_state.name == "PROCESSING":
-
-            distribution = (
-                behaviour_model.processing_distribution
-            )
-
-            mean_time = (
-                behaviour_model.processing_mean
-            )
-
-       
-        # FAULTED
-        
-
-        elif current_state.name == "FAULTED":
-
-            distribution = (
-                behaviour_model.fault_response_distribution
-            )
-
-            mean_time = (
-                behaviour_model.mean_fault_response_time
-            )
-
-       
-        # REPAIR
-       
-
-        elif current_state.name == "REPAIR":
-
-            distribution = (
-                behaviour_model.repair_distribution
-            )
-
-            mean_time = (
-                behaviour_model.mean_repair_time
-            )
-
-        
-        # Unknown State
-        
-
-        else:
-
-            return None
-
-        return self.__sample_duration(
-            distribution,
-            mean_time,
+        duration, _reason, _source = self.__sample_duration_with_metadata(
+            distribution, mean_time
         )
+        return duration
 
-    
-    # Job Inter-Arrival Time
-    
+    def sample_holding_time_with_metadata(self, current_state, behaviour_model):
+
+        state_name = getattr(current_state, "name", None)
+        state_attributes = {
+            "IDLE": ("idle_distribution", "mean_idle_time"),
+            "SETUP": ("setup_distribution", "mean_setup_time"),
+            "PROCESSING": ("processing_distribution", "processing_mean"),
+            "FAULTED": ("fault_response_distribution", "mean_fault_response_time"),
+            "REPAIR": ("repair_distribution", "mean_repair_time"),
+        }
+        if state_name not in state_attributes:
+            return {
+                "duration": None,
+                "sampling_source": "unavailable",
+                "fallback_used": False,
+                "fallback_reason": "unsupported_state",
+                "distribution_available": False,
+                "mean_available": False,
+            }
+
+        distribution_attr, mean_attr = state_attributes[state_name]
+        distribution = getattr(behaviour_model, distribution_attr, None)
+        mean_time = getattr(behaviour_model, mean_attr, None)
+        duration, reason, source = self.__sample_duration_with_metadata(
+            distribution, mean_time
+        )
+        distribution_object = (
+            distribution.get("distribution_object")
+            if isinstance(distribution, dict)
+            else distribution
+        )
+        has_sampler = callable(getattr(distribution_object, "rvs", None))
+        return {
+            "duration": duration,
+            "sampling_source": source,
+            "fallback_used": source == "mean_fallback",
+            "fallback_reason": reason if source == "mean_fallback" else None,
+            "sampling_status": reason,
+            "distribution_available": has_sampler,
+            "mean_available": mean_time is not None,
+        }
+
+    def sample_holding_time(self, current_state, behaviour_model):
+
+        return self.sample_holding_time_with_metadata(
+            current_state, behaviour_model
+        )["duration"]
 
     def sample_interarrival_time(
         self,
@@ -255,9 +124,9 @@ class SemiMarkov:
             mean_time,
         )
 
-  
-    # Setup Time
-   
+
+
+
 
     def sample_setup_time(
         self,

@@ -11,7 +11,7 @@ class StateSynchronizer:
         self.pre_failure_state = None
 
     def _transition_to(self, next_state: MachineState) -> None:
-        
+
         current_state = self.state.machine_state
 
         if current_state == next_state:
@@ -25,23 +25,23 @@ class StateSynchronizer:
         event_type = event.event_type.name
         timestamp = event.timestamp
 
-        
-        # Update Simulation Clock
-       
+
+
+
 
         self.state.simulation_time = timestamp
 
-       
-        # Job Arrival
-       
+
+
+
 
         if event_type == "JOB_ARRIVAL":
 
             self.state.queue_length += 1
 
-       
-        # Job Start
-        
+
+
+
 
         elif event_type == "JOB_START":
 
@@ -52,9 +52,9 @@ class StateSynchronizer:
 
             self.state.current_job_id = event.job_id
 
-        
-        # Setup Started
-        
+
+
+
 
         elif event_type == "SETUP_STARTED":
 
@@ -62,18 +62,18 @@ class StateSynchronizer:
 
             self.state.current_job_id = event.job_id
 
-        
-        # Setup Completed
-        
+
+
+
 
         elif event_type == "SETUP_COMPLETED":
 
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-       
-        # Machine Cycle Started
-        
+
+
+
 
         elif event_type == "MACHINE_CYCLE_STARTED":
 
@@ -82,23 +82,23 @@ class StateSynchronizer:
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-       
-        # Machine Cycle Completed
-        
-        
+
+
+
+
 
         elif event_type == "MACHINE_CYCLE_COMPLETED":
 
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-        
-        # Failure Detected
-       
+
+
+
 
         elif event_type == "FAILURE_DETECTED":
 
-            
+
             self.pre_failure_state = self.state.machine_state
 
             self._transition_to(MachineState.FAULTED)
@@ -108,9 +108,9 @@ class StateSynchronizer:
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-       
-        # Repair Started
-      
+
+
+
 
         elif event_type == "REPAIR_STARTED":
 
@@ -121,8 +121,8 @@ class StateSynchronizer:
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-        # Repair Completed
-        
+
+
 
         elif event_type == "REPAIR_COMPLETED":
 
@@ -135,8 +135,8 @@ class StateSynchronizer:
             if event.job_id is not None:
                 self.state.current_job_id = event.job_id
 
-        # Job Completed
-       
+
+
 
         elif event_type == "JOB_COMPLETED":
 
@@ -145,9 +145,9 @@ class StateSynchronizer:
             self.state.current_job_id = None
 
 
-        # Worker Changed
-        
-      
+
+
+
 
         elif event_type == "WORKER_CHANGED":
 
